@@ -92,3 +92,10 @@ export interface BookHit {
   year: number | null;
   coverUrl: string;
 }
+
+/** A line of text read in a photo; its place and height are fractions of the photo's height. */
+export interface TextLine {
+  text: string;
+  top: number;
+  height: number;
+}

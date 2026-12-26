@@ -9,7 +9,7 @@ import { usePrefs } from "@/stores";
 
 interface Added {
   item: Item;
-  /** a database's cover, or "" */
+  /** a database's cover, a photo as a data: address, or "" */
   coverUrl: string;
 }
 
@@ -28,8 +28,8 @@ export function useAddItems() {
     const before = qc.getQueryData<AppState>(["state"]);
     if (before) warn({ ...before, items: [...before.items, ...books] }, item.shelfId);
     if (coverUrl && !volumes) {
-      api
-        .fetchCover(ids, coverUrl)
+      const photo = coverUrl.startsWith("data:") && coverUrl.split(",")[1];
+      (photo ? api.setCover(ids[0], photo) : api.fetchCover(ids, coverUrl))
         .then(() => qc.invalidateQueries({ queryKey: ["state"] }))
         .catch((e) => toast.error(t("add.noCover", { error: errorText(e) })));
     }

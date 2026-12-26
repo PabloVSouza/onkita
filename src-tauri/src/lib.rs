@@ -6,6 +6,7 @@ mod covers;
 mod http;
 mod metadata;
 mod model;
+mod ocr;
 mod store;
 
 use std::sync::Mutex;
@@ -18,7 +19,7 @@ pub fn run() {
         .plugin(tauri_plugin_fs::init())
         .plugin(tauri_plugin_opener::init());
     #[cfg(target_os = "android")]
-    let builder = builder.plugin(tauri_plugin_barcode_scanner::init());
+    let builder = builder.plugin(tauri_plugin_barcode_scanner::init()).plugin(ocr::plugin());
     builder
         .setup(|app| {
             let folder = match std::env::var_os("ONKITA_DATA") {
@@ -45,6 +46,7 @@ pub fn run() {
             commands::search_books,
             commands::search_issues,
             commands::book_details,
+            commands::read_text,
             commands::export_backup,
             commands::import_backup,
         ])

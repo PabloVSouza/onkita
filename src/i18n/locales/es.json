@@ -227,7 +227,8 @@
     "notABackup": "Ese archivo no es una copia de seguridad de Onkita.",
     "noTitle": "El libro necesita un título.",
     "badSize": "Esas medidas no forman un estante.",
-    "noCamera": "La cámara no está permitida. Permítela para Onkita en los ajustes de Android."
+    "noCamera": "La cámara no está permitida. Permítela para Onkita en los ajustes de Android.",
+    "noText": "No se pudo leer ninguna palabra. Prueba con una foto más cercana, nítida y sin reflejos."
   },
   "load": {
     "over": "Demasiado peso",
@@ -270,5 +271,13 @@
   "support": {
     "title": "Apoyar el proyecto",
     "text": "Onkita es gratis y lo seguirá siendo. Las donaciones son opcionales y no desbloquean nada."
+  },
+  "photo": {
+    "title": "Foto",
+    "take": "Tomar una foto",
+    "choose": "Elegir una imagen",
+    "hint": "La portada, o la contraportada donde está impreso el ISBN. La foto se lee en este dispositivo; solo se buscan las palabras encontradas.",
+    "reading": "Leyendo la foto…",
+    "words": "Palabras para buscar"
   }
 }

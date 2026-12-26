@@ -84,7 +84,7 @@ const WATCHMEN: BookInfo = {
   title: "Watchmen", series: "", number: "", authors: "Alan Moore, Dave Gibbons", publisher: "DC Comics", year: 1995, isbn: "9780930289232", format: "trade", pages: 334,
   heightMm: 256.5, widthMm: 167.6, thicknessMm: 20.3, weightG: 635, coverUrl: "", source: "Open Library", sourceUrl: "https://openlibrary.org/books/OL8359641M",
 };
-const hit = (source: string, title: string, detail: string, year: number): BookHit => ({ source, key: "mock", title, detail, year, coverUrl: "" });
+const hit = (source: string, title: string, detail: string, year: number): BookHit => ({ source, key: title, title, detail, year, coverUrl: "" });
 
 const COMMANDS: Record<string, (a: never) => unknown> = {
   load_state: () => state,
@@ -127,6 +127,10 @@ const COMMANDS: Record<string, (a: never) => unknown> = {
   search_books: ({ query }: { query: string }) => [hit("Open Library", "Watchmen", "Alan Moore · DC Comics", 1995), hit("Open Library", query, "Preview · Mock", 2020)],
   search_issues: ({ series, number }: { series: string; number: string }) => [hit("Grand Comics Database", `${series} #${number}`, "Late July 1993", 1993)],
   book_details: () => WATCHMEN,
+  read_text: () => [
+    { text: "WATCHMEN", top: 0.1, height: 0.12 },
+    { text: "Alan Moore", top: 0.8, height: 0.05 },
+  ],
   export_backup: () => JSON.stringify({ app: "onkita", format: 1, ...state, covers: [] }),
   import_backup: ({ json }: { json: string }) => {
     const { rooms, furniture: pieces, items } = JSON.parse(json);

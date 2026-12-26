@@ -1,5 +1,5 @@
 import { inTauri } from "@/lib/platform";
-import type { AppState, BookHit, BookInfo, Furniture, Item, Room } from "@/lib/types";
+import type { AppState, BookHit, BookInfo, Furniture, Item, Room, TextLine } from "@/lib/types";
 
 /** In the app: the Rust commands (src-tauri/src/commands.rs). In a plain browser (npm run dev):
  *  the mock, so the pages can be worked on without the app. */
@@ -27,6 +27,8 @@ export const api = {
   searchBooks: (query: string) => call<BookHit[]>("search_books", { query }),
   searchIssues: (series: string, number: string) => call<BookHit[]>("search_issues", { series, number }),
   bookDetails: (source: string, key: string) => call<BookInfo>("book_details", { source, key }),
+  /** The lines of text in a photo (JPEG in base64). */
+  readText: (data: string) => call<TextLine[]>("read_text", { data }),
   exportBackup: () => call<string>("export_backup"),
   importBackup: (json: string) => call<void>("import_backup", { json }),
 };

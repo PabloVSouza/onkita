@@ -3,16 +3,17 @@ import { useTranslation } from "react-i18next";
 import { BookFields } from "@/components/books/BookFields";
 import { CodeSearch } from "@/components/books/CodeSearch";
 import { NameSearch } from "@/components/books/NameSearch";
+import { PhotoSearch } from "@/components/books/PhotoSearch";
 import { Cover } from "@/components/common";
 import { Button, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui";
 import { useAddItems } from "@/hooks";
-import { BLANK, itemFrom } from "@/lib";
+import { BLANK, canReadPhotos, itemFrom } from "@/lib";
 import type { BookInfo, Item } from "@/lib";
 import { usePrefs, useUi } from "@/stores";
 
-type Way = "code" | "books" | "issues" | "hand";
+type Way = "code" | "photo" | "books" | "issues" | "hand";
 
-/** Adding books: found by code or name, or written by hand, then checked and put on a shelf. */
+/** Adding books: found by code, photo or name, or written by hand, then checked and put on a shelf. */
 export function AddDialog({ shelfId }: { shelfId: string | null }) {
   const { t } = useTranslation();
   const close = useUi((s) => s.close);
@@ -41,6 +42,7 @@ export function AddDialog({ shelfId }: { shelfId: string | null }) {
       <Tabs value={way} onValueChange={(v) => choose(v as Way)} className="-mx-4 min-h-0 gap-4 overflow-y-auto px-4 pb-1">
         <TabsList className="w-full shrink-0">
           <TabsTrigger value="code">{t("add.code")}</TabsTrigger>
+          {canReadPhotos && <TabsTrigger value="photo">{t("photo.title")}</TabsTrigger>}
           <TabsTrigger value="books">{t("add.books")}</TabsTrigger>
           <TabsTrigger value="issues">{t("add.issues")}</TabsTrigger>
           <TabsTrigger value="hand">{t("add.hand")}</TabsTrigger>
@@ -49,6 +51,9 @@ export function AddDialog({ shelfId }: { shelfId: string | null }) {
           <>
             <TabsContent value="code">
               <CodeSearch onFound={found} />
+            </TabsContent>
+            <TabsContent value="photo">
+              <PhotoSearch onFound={found} />
             </TabsContent>
             <TabsContent value="books">
               <NameSearch of="books" onFound={found} />

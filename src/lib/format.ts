@@ -14,7 +14,7 @@ export function weightText(grams: number, known = false): string {
 export const cmText = (mm: number) => `${number(mm / 10, 1)} cm`;
 export const percentText = (share: number) => `${number(share * 100, 0)}%`;
 
-const CODES = ["network", "busy", "unavailable", "notFound", "badIsbn", "badImage", "tooLarge", "badAddress", "notABackup", "noTitle", "badSize", "noCamera"] as const;
+const CODES = ["network", "busy", "unavailable", "notFound", "badIsbn", "badImage", "tooLarge", "badAddress", "notABackup", "noTitle", "badSize", "noCamera", "noText"] as const;
 
 /** An error of the back end, in the user's language when it is one of its codes. */
 export function errorText(e: unknown): string {

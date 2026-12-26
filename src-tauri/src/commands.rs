@@ -2,7 +2,7 @@
 //! translates (`errors.*` in the locales), or SQLite's own message.
 use crate::model::{AppState, BookHit, BookInfo, Furniture, Item, Room};
 use crate::store::Store;
-use crate::{covers, metadata};
+use crate::{covers, metadata, ocr};
 use base64::{engine::general_purpose::STANDARD, Engine};
 use std::sync::{Mutex, MutexGuard};
 use tauri::State;
@@ -98,6 +98,12 @@ pub async fn search_issues(series: String, number: String) -> Reply<Vec<BookHit>
 #[tauri::command]
 pub async fn book_details(source: String, key: String) -> Reply<BookInfo> {
     metadata::details(&source, &key).await
+}
+
+/// The lines of text in a photo (JPEG in base64), read on the device.
+#[tauri::command]
+pub async fn read_text(app: tauri::AppHandle, data: String) -> Reply<Vec<ocr::Line>> {
+    ocr::read(&app, STANDARD.decode(data).map_err(|_| "badImage".to_string())?).await
 }
 
 #[tauri::command(async)]
