@@ -1,0 +1,274 @@
+{
+  "common": {
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "delete": "Eliminar",
+    "back": "Volver",
+    "edit": "Editar"
+  },
+  "nav": {
+    "shelves": "Estantes",
+    "collection": "Colección",
+    "settings": "Ajustes"
+  },
+  "zoom": {
+    "in": "Acercar",
+    "out": "Alejar"
+  },
+  "welcome": {
+    "title": "¿Dónde viven tus libros?",
+    "text": "Ponle nombre a una habitación, agrega sus libreros y armarios y luego llénalos. Onkita dibuja todo a escala y suma el peso.",
+    "start": "Agregar la primera habitación"
+  },
+  "room": {
+    "new": "Nueva habitación",
+    "edit": "Editar habitación",
+    "text": "Una habitación, o cualquier lugar que tenga estantes.",
+    "name": "Nombre",
+    "example": "Estudio",
+    "emptyTitle": "Todavía no hay estantes en {{room}}",
+    "emptyText": "Empieza con un tamaño común y ajústalo con una cinta métrica.",
+    "deleteTitle": "¿Eliminar {{name}}?",
+    "deleteText_zero": "La habitación está vacía.",
+    "deleteText_one": "Su mueble también se elimina. Los libros siguen en la colección, sin estante.",
+    "deleteText_other": "Sus {{count}} muebles también se eliminan. Los libros siguen en la colección, sin estante."
+  },
+  "furniture": {
+    "add": "Agregar mueble",
+    "new": "Nuevo mueble",
+    "open": "Ver de cerca",
+    "start": "Elige el más parecido. Después puedes cambiar todas las medidas.",
+    "text": "Mide el espacio libre por dentro, sin las tablas.",
+    "name": "Nombre",
+    "room": "Habitación",
+    "kind": "Tipo",
+    "finish": "Acabado",
+    "columns": "Columnas",
+    "width": "Ancho de la columna (cm)",
+    "depth": "Profundidad (cm)",
+    "rowHeight": "Alto (cm)",
+    "rowLoad": "Soporta (kg)",
+    "unknown": "No lo sé",
+    "copyRow": "Agregar un estante igual a este",
+    "removeRow": "Quitar este estante",
+    "outside": "Unos {{width}} de ancho y {{height}} de alto por fuera.",
+    "loadHint": "Para el peso que soporta cada estante, usa el dato del fabricante.",
+    "displaced_one": "{{count}} libro de un estante quitado va a la caja de libros sueltos.",
+    "displaced_other": "{{count}} libros de estantes quitados van a la caja de libros sueltos.",
+    "deleteTitle": "¿Eliminar {{name}}?",
+    "deleteText_zero": "No tiene libros.",
+    "deleteText_one": "Su libro sigue en la colección, sin estante.",
+    "deleteText_other": "Sus {{count}} libros siguen en la colección, sin estante.",
+    "wholeLoad": "El mueble entero soporta (kg)",
+    "wholeLoadHint": "En una repisa, lo que soportan las ménsulas y la pared."
+  },
+  "kind": {
+    "shelf": "Estantes abiertos",
+    "cabinet": "Armario con puertas de vidrio",
+    "closet": "Armario con puertas de madera"
+  },
+  "finish": {
+    "oak": "Roble",
+    "walnut": "Nogal",
+    "birch": "Abedul",
+    "white": "Blanco",
+    "black": "Negro"
+  },
+  "preset": {
+    "bookcase": "Librero",
+    "wide": "Librero doble",
+    "cube": "Cubos",
+    "low": "Librero bajo",
+    "cabinet": "Vitrina",
+    "wall": "Repisa",
+    "closet": "Armario"
+  },
+  "place": {
+    "none": "Sin estante",
+    "shelf": "Estante {{row}}",
+    "cell": "Estante {{row}}, columna {{col}}",
+    "nth": "N.º {{n}} desde la izquierda"
+  },
+  "shelf": {
+    "label": "{{shelf}}: {{count}} libros",
+    "addHere": "Agregar un libro en {{shelf}}"
+  },
+  "tray": {
+    "title_one": "{{count}} libro sin estante: arrástralo a su lugar",
+    "title_other": "{{count}} libros sin estante: arrástralos a su lugar"
+  },
+  "panel": {
+    "books_one": "{{count}} libro",
+    "books_other": "{{count}} libros",
+    "known_zero": "todos los pesos estimados",
+    "known_one": "{{count}} con peso conocido",
+    "known_other": "{{count}} con peso conocido",
+    "full": "{{share}} lleno",
+    "ofLimit": "{{share}} de su límite",
+    "overfull": "Faltan {{cm}} cm para que quepan todos los libros",
+    "overweight": "Más peso del que soporta este estante",
+    "tooBig_one": "{{title}} no cabe",
+    "tooBig_other": "{{title}} y otros no caben ({{count}})",
+    "rough": "Los pesos son aproximados: un libro puede variar un 20 % o más, un estante lleno suele variar menos. Deja un margen.",
+    "near": "Cerca de lo que soporta este estante",
+    "wholeLimit": "{{share}} de los {{limit}} que soporta el mueble",
+    "noLimits": "Indica cuánto peso soportan los estantes (en el lápiz de arriba) para recibir un aviso antes de que pesen demasiado."
+  },
+  "format": {
+    "issue": "Cómic, número suelto",
+    "manga": "Tomo de manga",
+    "trade": "Cómic, tapa blanda",
+    "comicHardcover": "Cómic, tapa dura",
+    "paperback": "Libro, tapa blanda",
+    "hardcover": "Libro, tapa dura"
+  },
+  "paper": {
+    "usual": "El habitual ({{paper}})",
+    "pulp": "Papel periódico",
+    "uncoated": "Sin estucar",
+    "coated": "Brillante"
+  },
+  "book": {
+    "title": "Título",
+    "series": "Serie",
+    "number": "Número",
+    "range_one": "Agrega {{count}} tomo.",
+    "range_other": "Agrega {{count}} tomos, uno por cada número.",
+    "place": "Lugar",
+    "format": "Formato",
+    "paper": "Papel",
+    "pages": "Páginas",
+    "height": "Alto (cm)",
+    "width": "Ancho (cm)",
+    "thickness": "Grosor (cm)",
+    "weight": "Peso (g)",
+    "spine": "Color del lomo",
+    "known": "{{weight}} y {{thickness}} de grosor.",
+    "estimated": "{{weight}} y {{thickness}} de grosor, según su tamaño, páginas y papel. Para el valor exacto, pésalo.",
+    "authors": "Autores",
+    "publisher": "Editorial",
+    "year": "Año",
+    "notes": "Notas",
+    "changeCover": "Cambiar la portada",
+    "show": "Mostrar en el estante",
+    "source": "Datos de {{source}}.",
+    "deleteTitle": "¿Eliminar {{title}}?",
+    "deleteText": "Sale de la colección para siempre. Para solo quitarlo del estante, cambia su lugar."
+  },
+  "add": {
+    "title": "Agregar libros",
+    "text": "Búscalo en una base de datos pública o escríbelo tú.",
+    "code": "ISBN",
+    "books": "Libros",
+    "issues": "Cómics",
+    "hand": "A mano",
+    "scan": "Escanear el código de barras",
+    "isbn": "ISBN",
+    "isbnHint": "El número debajo del código de barras. Un lector USB también funciona aquí.",
+    "look": "Consultar",
+    "looking": "Buscando…",
+    "search": "Buscar",
+    "titleOrAuthor": "Título o autor",
+    "seriesName": "Serie",
+    "nothing": "No se encontró nada. Prueba con otras palabras o agrégalo a mano.",
+    "check": "De {{source}}. Revísalo antes de agregarlo: las medidas de las bases públicas a veces están mal.",
+    "next": "Agregar y seguir",
+    "save": "Agregar",
+    "added_one": "{{count}} libro agregado",
+    "added_other": "{{count}} libros agregados",
+    "noCover": "No se descargó la portada: {{error}}"
+  },
+  "collection": {
+    "search": "Título, autor, ISBN…",
+    "sort": "Orden",
+    "nothing": "Ningún libro coincide.",
+    "emptyTitle": "Todavía no hay libros",
+    "emptyText": "Agrégalos por ISBN, por nombre, o una serie entera de una vez a mano."
+  },
+  "sort": {
+    "title": "Por título",
+    "authors": "Por autor",
+    "heavy": "Más pesados primero",
+    "tall": "Más altos primero"
+  },
+  "settings": {
+    "language": "Idioma",
+    "system": "El mismo del sistema"
+  },
+  "backup": {
+    "title": "Copia de seguridad",
+    "text": "La colección está solo en este dispositivo. Guárdala en un archivo para protegerla o para abrirla en otro dispositivo.",
+    "save": "Guardar en un archivo",
+    "restore": "Abrir una copia",
+    "restored": "Copia restaurada",
+    "confirmTitle": "¿Reemplazar esta colección?",
+    "confirmText_zero": "La copia reemplaza los estantes de este dispositivo.",
+    "confirmText_one": "La copia reemplaza todo lo que hay aquí, incluido {{count}} libro. No se puede deshacer.",
+    "confirmText_other": "La copia reemplaza todo lo que hay aquí, incluidos {{count}} libros. No se puede deshacer.",
+    "replace": "Reemplazar"
+  },
+  "sources": {
+    "title": "De dónde vienen los datos de los libros",
+    "text": "Buscar un libro envía a estos sitios su ISBN o las palabras que escribes, y nada más sobre tu colección.",
+    "openLibrary": "Libros y portadas de todo el mundo",
+    "brasilApi": "Libros con ISBN brasileño",
+    "comicsOrg": "Números de cómics"
+  },
+  "errors": {
+    "open": "No se pudo abrir la colección: {{error}}",
+    "network": "No se pudo acceder a la base de datos. Revisa la conexión e inténtalo de nuevo.",
+    "busy": "La base de datos está recibiendo demasiadas consultas. Inténtalo de nuevo en un minuto.",
+    "unavailable": "La base de datos no está respondiendo bien. Inténtalo más tarde.",
+    "notFound": "No se encontró. Busca por nombre o agrégalo a mano.",
+    "badIsbn": "Ese ISBN no es válido. Revisa los dígitos.",
+    "badImage": "La app no puede leer esa imagen. Usa JPEG, PNG o WebP.",
+    "tooLarge": "Ese archivo es demasiado grande.",
+    "badAddress": "La dirección de esa portada no está permitida.",
+    "notABackup": "Ese archivo no es una copia de seguridad de Onkita.",
+    "noTitle": "El libro necesita un título.",
+    "badSize": "Esas medidas no forman un estante.",
+    "noCamera": "La cámara no está permitida. Permítela para Onkita en los ajustes de Android."
+  },
+  "load": {
+    "over": "Demasiado peso",
+    "near": "Cerca del límite",
+    "with": "Con esto, el estante queda con {{weight}} de {{limit}}.",
+    "noLimit": "Con esto, el estante queda con {{weight}}. Su límite no está definido.",
+    "wholeWith": "{{name}} quedaría con {{weight}} de {{limit}} en total.",
+    "tooTall": "Más alto que este estante.",
+    "shelfOver": "{{name}}, estante {{row}} ahora tiene {{weight}}. Su límite es {{limit}}.",
+    "wholeOver": "{{name}} ahora tiene {{weight}} en total. Su límite es {{limit}}."
+  },
+  "filter": {
+    "title": "Filtros",
+    "any": "Cualquiera",
+    "color": "Color de la portada",
+    "author": "Autor",
+    "series": "Serie",
+    "publisher": "Editorial",
+    "clear": "Limpiar",
+    "onShelves": "Mostrar en los estantes",
+    "marked_one": "{{count}} libro resaltado en los estantes",
+    "marked_other": "{{count}} libros resaltados en los estantes",
+    "showAll": "Mostrar todos",
+    "here_one": "{{count}} encontrado aquí",
+    "here_other": "{{count}} encontrados aquí"
+  },
+  "color": {
+    "red": "Rojo",
+    "orange": "Naranja",
+    "yellow": "Amarillo",
+    "green": "Verde",
+    "blue": "Azul",
+    "purple": "Morado",
+    "pink": "Rosa",
+    "brown": "Marrón",
+    "white": "Blanco",
+    "gray": "Gris",
+    "black": "Negro"
+  },
+  "support": {
+    "title": "Apoyar el proyecto",
+    "text": "Onkita es gratis y lo seguirá siendo. Las donaciones son opcionales y no desbloquean nada."
+  }
+}

@@ -43,7 +43,7 @@ npx tauri android build --apk --target aarch64   # needs ANDROID_HOME and NDK_HO
 
 * **Imports use `@/`,** never relative paths; one component per file, folders export through
   `index.ts`. (ESLint checks both.)
-* **Every text in every language** of `src/i18n/locales/`; `en.json` is the reference.
+* **Every text in every language** of `src/i18n/locales/` (English, Spanish, Brazilian Portuguese); `en.json` is the reference.
 * **Known and estimated stay apart.** The back end stores only what is known (empty means not
   known); `estimate.ts` is the only place that estimates, and an estimate is shown with "≈".
   Its paper figures were fitted to about 360 Open Library editions with a known weight: one book

@@ -11,4 +11,4 @@
 - Search results lit on the shelves
 - Backup to a file
 - Links to support the project
-- English and Brazilian Portuguese
+- English, Spanish and Brazilian Portuguese

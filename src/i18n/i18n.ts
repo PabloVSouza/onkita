@@ -10,6 +10,7 @@ const resources = Object.fromEntries(Object.entries(files).map(([path, translati
 /** The app's languages, by their own names (Settings). */
 export const LANGUAGES = [
   { code: "en", name: "English" },
+  { code: "es", name: "Español" },
   { code: "pt-BR", name: "Português (Brasil)" },
 ] as const;
 
