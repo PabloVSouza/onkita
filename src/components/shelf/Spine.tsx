@@ -3,7 +3,7 @@ import type { PointerEvent } from "react";
 import { justDragged } from "@/hooks";
 import { bodyOf, cn, spineLook, spineText } from "@/lib";
 import type { Item } from "@/lib";
-import { useDrag, useHover, useUi } from "@/stores";
+import { useDrag, useFilters, useHover, useUi } from "@/stores";
 
 interface Props {
   item: Item;
@@ -20,6 +20,7 @@ interface Props {
 export const Spine = memo(function Spine({ item, scale, maxMm = Infinity, lean = 0, onPick }: Props) {
   const found = useUi((s) => s.foundId === item.id);
   const dragged = useDrag((s) => s.item?.id === item.id);
+  const faded = useFilters((s) => s.marked !== null && !s.marked.has(item.id)) && !found;
   const open = useUi((s) => s.open);
   const body = bodyOf(item);
   const look = spineLook(item);
@@ -41,6 +42,7 @@ export const Spine = memo(function Spine({ item, scale, maxMm = Infinity, lean =
       className={cn(
         "spine-shade relative min-w-px shrink cursor-grab touch-pan-x touch-pan-y overflow-hidden rounded-t-[2px] outline-none",
         "transition-[transform,opacity] duration-150 hover:z-10 hover:-translate-y-[4%] focus-visible:z-10 focus-visible:ring-2 focus-visible:ring-ring",
+        faded && "opacity-20 saturate-50",
         dragged && "opacity-25",
         found && "found",
       )}

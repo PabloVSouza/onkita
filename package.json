@@ -3,6 +3,10 @@
   "private": true,
   "license": "GPL-3.0-or-later",
   "version": "0.1.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/PabloVSouza/onkita.git"
+  },
   "type": "module",
   "scripts": {
     "dev": "vite",

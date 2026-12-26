@@ -7,6 +7,8 @@
 - Estimated weight and thickness
 - Load limits per shelf and per piece, with warnings
 - Books added by ISBN, name, comic issue, barcode (Android) or by hand, one or a whole series
-- Collection search
+- Collection search, with filters by cover color, author, series, publisher, format and place
+- Search results lit on the shelves
 - Backup to a file
+- Links to support the project
 - English and Brazilian Portuguese

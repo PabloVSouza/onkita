@@ -180,8 +180,6 @@
   },
   "collection": {
     "search": "Título, autor, ISBN…",
-    "where": "Cômodo",
-    "everywhere": "Em todo lugar",
     "sort": "Ordem",
     "nothing": "Nenhum livro corresponde.",
     "emptyTitle": "Nenhum livro ainda",
@@ -240,5 +238,37 @@
     "tooTall": "Mais alto do que esta prateleira.",
     "shelfOver": "{{name}}, prateleira {{row}} agora tem {{weight}}. O limite dela é {{limit}}.",
     "wholeOver": "{{name}} agora tem {{weight}} no total. O limite é {{limit}}."
+  },
+  "filter": {
+    "title": "Filtros",
+    "any": "Qualquer",
+    "color": "Cor da capa",
+    "author": "Autor",
+    "series": "Série",
+    "publisher": "Editora",
+    "clear": "Limpar",
+    "onShelves": "Mostrar nas estantes",
+    "marked_one": "{{count}} livro destacado nas estantes",
+    "marked_other": "{{count}} livros destacados nas estantes",
+    "showAll": "Mostrar todos",
+    "here_one": "{{count}} encontrado aqui",
+    "here_other": "{{count}} encontrados aqui"
+  },
+  "color": {
+    "red": "Vermelho",
+    "orange": "Laranja",
+    "yellow": "Amarelo",
+    "green": "Verde",
+    "blue": "Azul",
+    "purple": "Roxo",
+    "pink": "Rosa",
+    "brown": "Marrom",
+    "white": "Branco",
+    "gray": "Cinza",
+    "black": "Preto"
+  },
+  "support": {
+    "title": "Apoiar o projeto",
+    "text": "O Onkita é grátis e continuará sendo. As doações são opcionais e não liberam nada."
   }
 }

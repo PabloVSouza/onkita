@@ -4,7 +4,7 @@ import { Button } from "@/components/ui";
 import { useCollection } from "@/hooks";
 import { cn, isMacApp, loadOf, strainOf, weightText } from "@/lib";
 import type { Furniture, Room } from "@/lib";
-import { useUi } from "@/stores";
+import { useFilters, useUi } from "@/stores";
 
 interface Props {
   room: Room;
@@ -21,6 +21,8 @@ export function RoomHeader({ room, furniture, zoom, onZoom }: Props) {
   const { go, open } = useUi();
   const { rooms, furniture: all, byShelf, itemsOf } = useCollection();
   const load = loadOf(all.filter((f) => f.roomId === room.id).flatMap(itemsOf));
+  const marked = useFilters((s) => s.marked);
+  const matchesIn = (roomId: string) => (marked ? all.filter((f) => f.roomId === roomId).flatMap(itemsOf).filter((i) => marked.has(i.id)).length : 0);
   const overloaded = new Set(all.filter((f) => strainOf(f, byShelf).level === "over").map((f) => f.roomId));
   return (
     <header data-tauri-drag-region className={cn("z-20 flex shrink-0 flex-wrap items-center gap-x-3 gap-y-2 border-b border-white/10 bg-card px-4 py-2.5", isMacApp && "max-md:pt-9")}>
@@ -39,6 +41,7 @@ export function RoomHeader({ room, furniture, zoom, onZoom }: Props) {
               className={cn("shrink-0 rounded-md px-2.5 py-1 font-display text-lg font-semibold text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring", r.id === room.id && "text-foreground")}
             >
               {r.name}
+              {matchesIn(r.id) > 0 && <span className="ml-1.5 rounded-full bg-brass px-1.5 align-middle font-sans text-xs text-[#2b231a] tabular-nums">{matchesIn(r.id)}</span>}
               {overloaded.has(r.id) && <span role="img" aria-label={t("load.over")} title={t("load.over")} className="ml-1.5 inline-block size-2 rounded-full bg-destructive align-middle" />}
             </button>
           ))}

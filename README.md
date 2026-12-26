@@ -13,7 +13,8 @@ For macOS, Windows and Android.
 - **Weight and thickness** estimated from size, pages, paper and cover, or exact when known.
 - **Adding books** by ISBN (typed, with a USB scanner, or with the camera on Android), by name,
   as a comic issue, or a whole series at once.
-- **Finding a book:** search the collection and see it on its shelf.
+- **Finding books:** search, or filter by cover color, author, series, publisher, format or place,
+  and see them lit on their shelves.
 - **Your data stays on your device.** A backup file takes it to another one.
 
 Weights are estimates. For the weight a shelf holds, use its manufacturer's number and leave a
@@ -23,6 +24,13 @@ margin.
 
 [Open Library](https://openlibrary.org), [BrasilAPI](https://brasilapi.com.br) and the
 [Grand Comics Database](https://www.comics.org) (CC BY-SA 4.0).
+
+## Supporting the project
+
+Onkita is free and stays free. If you want to support it:
+
+- [GitHub Sponsors](https://github.com/sponsors/PabloVSouza)
+- [Buy Me a Coffee](https://buymeacoffee.com/macboybr)
 
 ## Developing
 

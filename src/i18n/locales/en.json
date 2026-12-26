@@ -180,8 +180,6 @@
   },
   "collection": {
     "search": "Title, author, ISBN…",
-    "where": "Room",
-    "everywhere": "Everywhere",
     "sort": "Order",
     "nothing": "No book matches.",
     "emptyTitle": "No books yet",
@@ -240,5 +238,37 @@
     "tooTall": "Taller than this shelf.",
     "shelfOver": "{{name}}, shelf {{row}} now holds {{weight}}. Its limit is {{limit}}.",
     "wholeOver": "{{name}} now holds {{weight}} in all. Its limit is {{limit}}."
+  },
+  "filter": {
+    "title": "Filters",
+    "any": "Any",
+    "color": "Cover color",
+    "author": "Author",
+    "series": "Series",
+    "publisher": "Publisher",
+    "clear": "Clear",
+    "onShelves": "Show on the shelves",
+    "marked_one": "{{count}} book lit on the shelves",
+    "marked_other": "{{count}} books lit on the shelves",
+    "showAll": "Show all",
+    "here_one": "{{count}} found here",
+    "here_other": "{{count}} found here"
+  },
+  "color": {
+    "red": "Red",
+    "orange": "Orange",
+    "yellow": "Yellow",
+    "green": "Green",
+    "blue": "Blue",
+    "purple": "Purple",
+    "pink": "Pink",
+    "brown": "Brown",
+    "white": "White",
+    "gray": "Gray",
+    "black": "Black"
+  },
+  "support": {
+    "title": "Support the project",
+    "text": "Onkita is free and stays free. Donations are optional and unlock nothing."
   }
 }

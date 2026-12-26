@@ -5,6 +5,7 @@ import { LANGUAGES } from "@/i18n";
 import { cn, isMacApp } from "@/lib";
 import { BackupSection } from "@/pages/settings/BackupSection";
 import { SourcesSection } from "@/pages/settings/SourcesSection";
+import { SupportSection } from "@/pages/settings/SupportSection";
 import { usePrefs } from "@/stores";
 
 export function SettingsPage() {
@@ -27,6 +28,7 @@ export function SettingsPage() {
         </section>
         <BackupSection />
         <SourcesSection />
+        <SupportSection />
         <p className="text-xs text-muted-foreground">Onkita {data?.version} · GPL-3.0-or-later</p>
       </div>
     </div>

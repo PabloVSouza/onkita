@@ -16,6 +16,7 @@ book's place, and an estimate of the weight, with warnings when a shelf holds to
   - `lib/api.ts`: every call to the back end. In a plain browser `lib/mockApi.ts` answers
     instead, with a sample collection (`?empty` for none).
   - `lib/estimate.ts`: weight and thickness. `lib/strain.ts`: load limits.
+    `lib/filter.ts`: search and filters.
   - `components/shelf/`: the drawing (`Bookcase` > `ShelfCell` > `BookRow` > `Spine`).
   - `hooks/useBookDrag.ts`: dragging, by `data-shelf`, `data-item` and `data-scroller`.
   - `stores/ui.ts`: what is on screen, one browser history entry per step (Android's back).
@@ -61,6 +62,8 @@ npx tauri android build --apk --target aarch64   # needs ANDROID_HOME and NDK_HO
 * **Layouts work from phone width up,** with touch in mind.
 * **Rust:** no `unwrap()` outside tests; new behaviour comes with a test.
 * **License: GPL-3.0-or-later.** A new dependency must be GPL-compatible.
+* **Donations** are optional and unlock nothing. The links in `SupportSection.tsx`, the README and
+  `.github/FUNDING.yml` change together.
 * **Changelog:** one short line per change, no explanations.
 * **Commits** end with the co-author line the session gives you. Ask the maintainer before
   pushing, tagging or releasing.

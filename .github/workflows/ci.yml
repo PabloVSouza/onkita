@@ -28,10 +28,7 @@ jobs:
       - run: npm run build
 
   app:
-    strategy:
-      matrix:
-        os: [macos-latest, windows-latest]
-    runs-on: ${{ matrix.os }}
+    runs-on: windows-latest # the maintainer builds on macOS; this is the system not at hand
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
