@@ -7,7 +7,8 @@
 - Estimated weight and thickness
 - Load limits per shelf and per piece, with warnings
 - Books added by ISBN, name, comic issue, barcode (Android) or by hand, one or a whole series
-- Finding a book by a photo of its cover (Android and macOS)
+- Finding a book by a photo of its cover or barcode (Android and macOS)
+- Finding a book of the collection by its barcode (Android)
 - Collection search, with filters by cover color, author, series, publisher, format and place
 - Search results lit on the shelves
 - Backup to a file

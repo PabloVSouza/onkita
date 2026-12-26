@@ -6,7 +6,7 @@ import type { Item } from "../src/lib/types.ts";
 const book = (over: Partial<Item>): Item => ({ title: "", series: "", number: "", authors: "", publisher: "", isbn: "", notes: "", year: null, format: "trade", spineColor: "#c8372d", ...over }) as Item;
 const books = [
   book({ id: "a", title: "Persépolis", authors: "Marjane Satrapi", spineColor: "#b01c22" }),
-  book({ id: "b", title: "Good Omens", authors: "Terry Pratchett, Neil Gaiman", publisher: "Gollancz", format: "paperback", spineColor: "#101010" }),
+  book({ id: "b", title: "Good Omens", authors: "Terry Pratchett, Neil Gaiman", publisher: "Gollancz", isbn: "978-0-575-04800-3", format: "paperback", spineColor: "#101010" }),
   book({ id: "c", title: "Sandman", series: "Sandman", authors: "NEIL GAIMAN", publisher: "Vertigo", spineColor: "#22407a", shelfId: "s" }),
 ];
 const find = (part: object) => filterItems(books, { ...NO_FILTERS, ...part }, (i) => (i.shelfId ? "room" : undefined)).map((i) => i.id).join("");
@@ -14,6 +14,7 @@ const find = (part: object) => filterItems(books, { ...NO_FILTERS, ...part }, (i
 test("filters alone and together", () => {
   assert.equal(find({}), "abc");
   assert.equal(find({ text: "persepolis satrapi" }), "a");
+  assert.equal(find({ text: "9780575048003" }), "b");
   assert.equal(find({ author: "Neil Gaiman" }), "bc");
   assert.equal(find({ author: "Neil Gaiman", format: "paperback" }), "b");
   assert.deepEqual([find({ color: "red" }), find({ color: "black" }), find({ color: "blue" })], ["a", "b", "c"]);

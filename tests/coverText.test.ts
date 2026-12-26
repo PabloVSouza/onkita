@@ -24,6 +24,12 @@ test("finds a valid ISBN and ignores a misread one", () => {
   assert.deepEqual([isbn("978-85-457-0287-1"), isbn("0930289234")], ["", ""]);
 });
 
+test("a barcode's digits are an ISBN, never words or a number", () => {
+  const cover = readCover([line("9780930289232", 0, 0), line("WATCHMEN", 0.1, 0.2)]);
+  assert.deepEqual([cover.isbn, cover.number, cover.title], ["9780930289232", "", "WATCHMEN"]);
+  assert.equal(readCover([line("7891234567895", 0, 0)]).isbn, "");
+});
+
 test("finds an issue's number, not a year or a price", () => {
   const number = (...texts: string[]) => readCover(texts.map((t, i) => line(t, 0.1, i / 10))).number;
   assert.equal(number("BATMAN", "#497"), "497");

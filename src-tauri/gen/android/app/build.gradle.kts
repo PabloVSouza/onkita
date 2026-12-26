@@ -75,7 +75,9 @@ dependencies {
     implementation("androidx.activity:activity-ktx:1.10.1")
     implementation("com.google.android.material:material:1.12.0")
     implementation("androidx.lifecycle:lifecycle-process:2.10.0")
-    // reading the text in a photo, on the device (OcrPlugin.kt)
+    // reading the text and barcodes in a photo, on the device (OcrPlugin.kt); the barcode
+    // library is the one the barcode-scanner plugin uses
+    implementation("com.google.android.gms:play-services-mlkit-barcode-scanning:18.1.0")
     implementation("com.google.mlkit:text-recognition:16.0.1")
     testImplementation("junit:junit:4.13.2")
     androidTestImplementation("androidx.test.ext:junit:1.1.4")

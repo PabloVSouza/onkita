@@ -183,7 +183,8 @@
     "sort": "Order",
     "nothing": "No book matches.",
     "emptyTitle": "No books yet",
-    "emptyText": "Add them by ISBN, by name, or a whole series at once by hand."
+    "emptyText": "Add them by ISBN, by name, or a whole series at once by hand.",
+    "scan": "Find by barcode"
   },
   "sort": {
     "title": "By title",
@@ -276,7 +277,7 @@
     "title": "Photo",
     "take": "Take a photo",
     "choose": "Choose a picture",
-    "hint": "The front cover, or the back where the ISBN is printed. The photo is read on this device; only the words found are searched.",
+    "hint": "The front cover, or the barcode on the back. The photo is read on this device; only the words or ISBN found are searched.",
     "reading": "Reading the photo…",
     "words": "Words to search for"
   }

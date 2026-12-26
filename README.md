@@ -12,7 +12,7 @@ For macOS, Windows and Android.
   fit in the width, or when one is too tall or too deep.
 - **Weight and thickness** estimated from size, pages, paper and cover, or exact when known.
 - **Adding books** by ISBN (typed, with a USB scanner, or with the camera on Android), by a
-  photo of the cover, read on the device (Android and macOS), by name,
+  photo of the cover or barcode, read on the device (Android and macOS), by name,
   as a comic issue, or a whole series at once.
 - **Finding books:** search, or filter by cover color, author, series, publisher, format or place,
   and see them lit on their shelves.

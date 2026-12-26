@@ -11,6 +11,7 @@ export * from "@/lib/openLink";
 export * from "@/lib/photo";
 export * from "@/lib/platform";
 export * from "@/lib/queryClient";
+export * from "@/lib/scanBarcode";
 export * from "@/lib/spine";
 export * from "@/lib/strain";
 export * from "@/lib/types";

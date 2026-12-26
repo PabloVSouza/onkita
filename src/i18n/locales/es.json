@@ -183,7 +183,8 @@
     "sort": "Orden",
     "nothing": "Ningún libro coincide.",
     "emptyTitle": "Todavía no hay libros",
-    "emptyText": "Agrégalos por ISBN, por nombre, o una serie entera de una vez a mano."
+    "emptyText": "Agrégalos por ISBN, por nombre, o una serie entera de una vez a mano.",
+    "scan": "Buscar por código de barras"
   },
   "sort": {
     "title": "Por título",
@@ -276,7 +277,7 @@
     "title": "Foto",
     "take": "Tomar una foto",
     "choose": "Elegir una imagen",
-    "hint": "La portada, o la contraportada donde está impreso el ISBN. La foto se lee en este dispositivo; solo se buscan las palabras encontradas.",
+    "hint": "La portada, o el código de barras de la contraportada. La foto se lee en este dispositivo; solo se buscan las palabras o el ISBN encontrados.",
     "reading": "Leyendo la foto…",
     "words": "Palabras para buscar"
   }

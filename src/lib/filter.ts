@@ -76,7 +76,7 @@ export function filterItems(items: Item[], f: Filters, roomOf: (item: Item) => s
     if (f.where && (roomOf(i) ?? "none") !== f.where) return false;
     if (f.color && colorOf(i) !== f.color) return false;
     if (!words.length) return true;
-    const text = plain([i.title, i.series, i.number, i.authors, i.publisher, i.isbn, i.year, i.notes].join(" "));
+    const text = plain([i.title, i.series, i.number, i.authors, i.publisher, i.isbn, i.isbn.replace(/[^\dXx]/g, ""), i.year, i.notes].join(" "));
     return words.every((w) => text.includes(w));
   });
 }

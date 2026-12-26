@@ -183,7 +183,8 @@
     "sort": "Ordem",
     "nothing": "Nenhum livro corresponde.",
     "emptyTitle": "Nenhum livro ainda",
-    "emptyText": "Adicione por ISBN, por nome, ou uma série inteira de uma vez à mão."
+    "emptyText": "Adicione por ISBN, por nome, ou uma série inteira de uma vez à mão.",
+    "scan": "Buscar pelo código de barras"
   },
   "sort": {
     "title": "Por título",
@@ -276,7 +277,7 @@
     "title": "Foto",
     "take": "Tirar uma foto",
     "choose": "Escolher uma imagem",
-    "hint": "A capa, ou a contracapa onde o ISBN está impresso. A foto é lida neste aparelho; só as palavras encontradas são buscadas.",
+    "hint": "A capa, ou o código de barras da contracapa. A foto é lida neste aparelho; só as palavras ou o ISBN encontrados são buscados.",
     "reading": "Lendo a foto…",
     "words": "Palavras para buscar"
   }

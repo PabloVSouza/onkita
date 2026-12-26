@@ -4,10 +4,11 @@ import { useTranslation } from "react-i18next";
 import { Choice, Empty } from "@/components/common";
 import { Button, Input } from "@/components/ui";
 import { useCollection } from "@/hooks";
-import { bodyOf, cn, filterItems, isMacApp, loadOf, NO_FILTERS, spineText, weightText } from "@/lib";
+import { bodyOf, cn, filterItems, isAndroid, isMacApp, loadOf, NO_FILTERS, spineText, weightText } from "@/lib";
 import type { Item } from "@/lib";
 import { BookLine } from "@/pages/collection/BookLine";
 import { FilterPanel } from "@/pages/collection/FilterPanel";
+import { ScanSearch } from "@/pages/collection/ScanSearch";
 import { setFilters, useFilters, useUi } from "@/stores";
 
 type Sort = "title" | "authors" | "heavy" | "tall";
@@ -62,6 +63,7 @@ export function CollectionPage() {
           <Search className="absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
           <Input type="search" className="pl-8" value={text} placeholder={t("collection.search")} aria-label={t("collection.search")} onChange={(e) => setFilters({ text: e.target.value })} />
         </div>
+        {isAndroid && <ScanSearch />}
         <Button variant="secondary" aria-expanded={panel} onClick={() => useFilters.setState({ open: !panel })}>
           <SlidersHorizontal /> {t("filter.title")}
           {active > 0 && <span className="rounded-full bg-brass px-1.5 text-xs font-semibold text-[#2b231a] tabular-nums">{active}</span>}

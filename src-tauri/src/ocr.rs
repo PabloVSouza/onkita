@@ -1,10 +1,10 @@
-//! The text in a photo, read on the device: Vision on macOS, ML Kit on Android (`OcrPlugin.kt`).
+//! The text and book barcodes in a photo, read on the device: Vision on macOS, ML Kit on Android (`OcrPlugin.kt`).
 //! The photo is sent nowhere. The interface makes it upright and smaller first
 //! (`src/lib/photo.ts`) and decides what to search for (`src/lib/coverText.ts`).
 use serde::{Deserialize, Serialize};
 use tauri::AppHandle;
 
-/// A line of text. Its place and height are fractions of the photo's height.
+/// A line of text, or a barcode's digits (first, with no height). Its place and height are fractions of the photo's height.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct Line {
     pub text: String,
@@ -21,24 +21,32 @@ pub async fn read(_app: &AppHandle, jpeg: Vec<u8>) -> Result<Vec<Line>, String> 
 fn vision(jpeg: &[u8]) -> Result<Vec<Line>, String> {
     use objc2::{rc::autoreleasepool, AnyThread};
     use objc2_foundation::{ns_string, NSArray, NSData, NSDictionary};
-    use objc2_vision::{VNImageRequestHandler, VNRecognizeTextRequest, VNRequest, VNRequestTextRecognitionLevel};
+    use objc2_vision::{VNBarcodeSymbologyEAN13, VNDetectBarcodesRequest, VNImageRequestHandler, VNRecognizeTextRequest, VNRequest, VNRequestTextRecognitionLevel};
 
     autoreleasepool(|_| {
         let request = VNRecognizeTextRequest::new();
         request.setRecognitionLevel(VNRequestTextRecognitionLevel::Accurate);
         request.setRecognitionLanguages(&NSArray::from_slice(&[ns_string!("pt-BR"), ns_string!("en-US"), ns_string!("es-ES")]));
+        let barcodes = unsafe { VNDetectBarcodesRequest::new() };
+        if let Some(ean13) = unsafe { VNBarcodeSymbologyEAN13 } {
+            unsafe { barcodes.setSymbologies(&NSArray::from_slice(&[ean13])) };
+        }
         let handler = VNImageRequestHandler::initWithData_options(VNImageRequestHandler::alloc(), &NSData::with_bytes(jpeg), &NSDictionary::new());
-        let requests: &[&VNRequest] = &[&request];
+        let requests: &[&VNRequest] = &[&request, &barcodes];
         handler.performRequests_error(&NSArray::from_slice(requests)).map_err(|_| "badImage".to_string())?;
         let found = request.results().map(|r| r.to_vec()).unwrap_or_default();
-        Ok(found
-            .iter()
-            .filter_map(|line| {
+        let codes = unsafe { barcodes.results() }.map(|r| r.to_vec()).unwrap_or_default();
+        let codes = codes.iter().filter_map(|code| {
+            let text = unsafe { code.payloadStringValue() }?.to_string();
+            Some(Line { text, top: 0.0, height: 0.0 })
+        });
+        Ok(codes
+            .chain(found.iter().filter_map(|line| {
                 let text = line.topCandidates(1).firstObject()?.string().to_string();
                 // Vision measures from the bottom
                 let place = unsafe { line.boundingBox() };
                 Some(Line { text, top: 1.0 - place.origin.y - place.size.height, height: place.size.height })
-            })
+            }))
             .collect())
     })
 }
@@ -87,6 +95,11 @@ mod tests {
         let (title, author) = (find("Coração"), find("Joana Prado"));
         assert!(title.height > author.height && title.top < author.top, "{lines:?}");
         assert!(find("978-85-457-0287-0").top > 0.5);
+    }
+
+    #[test]
+    fn reads_a_barcode() {
+        assert_eq!(vision(include_bytes!("../tests/barcode.jpg")).unwrap()[0].text, "9780930289232");
     }
 
     #[test]
