@@ -1,0 +1,244 @@
+{
+  "common": {
+    "save": "Salvar",
+    "cancel": "Cancelar",
+    "delete": "Excluir",
+    "back": "Voltar",
+    "edit": "Editar"
+  },
+  "nav": {
+    "shelves": "Estantes",
+    "collection": "Coleção",
+    "settings": "Ajustes"
+  },
+  "zoom": {
+    "in": "Aproximar",
+    "out": "Afastar"
+  },
+  "welcome": {
+    "title": "Onde moram os seus livros?",
+    "text": "Dê nome a um cômodo, adicione as estantes e armários dele e depois encha as prateleiras. O Onkita desenha tudo em escala e soma o peso.",
+    "start": "Adicionar o primeiro cômodo"
+  },
+  "room": {
+    "new": "Novo cômodo",
+    "edit": "Editar cômodo",
+    "text": "Um cômodo, ou qualquer lugar que tenha estantes.",
+    "name": "Nome",
+    "example": "Escritório",
+    "emptyTitle": "Ainda não há estantes em {{room}}",
+    "emptyText": "Comece por um tamanho comum e ajuste com uma trena.",
+    "deleteTitle": "Excluir {{name}}?",
+    "deleteText_zero": "O cômodo está vazio.",
+    "deleteText_one": "O móvel dele também é excluído. Os livros continuam na coleção, fora das estantes.",
+    "deleteText_other": "Os {{count}} móveis dele também são excluídos. Os livros continuam na coleção, fora das estantes."
+  },
+  "furniture": {
+    "add": "Adicionar móvel",
+    "new": "Novo móvel",
+    "open": "Ver de perto",
+    "start": "Escolha o mais parecido. Dá para mudar todas as medidas em seguida.",
+    "text": "Meça o espaço livre por dentro, sem as tábuas.",
+    "name": "Nome",
+    "room": "Cômodo",
+    "kind": "Tipo",
+    "finish": "Acabamento",
+    "columns": "Colunas",
+    "width": "Largura da coluna (cm)",
+    "depth": "Profundidade (cm)",
+    "rowHeight": "Altura (cm)",
+    "rowLoad": "Aguenta (kg)",
+    "unknown": "Não sei",
+    "copyRow": "Adicionar uma prateleira igual a esta",
+    "removeRow": "Remover esta prateleira",
+    "outside": "Cerca de {{width}} de largura e {{height}} de altura por fora.",
+    "loadHint": "Para o peso que cada prateleira aguenta, use o número do fabricante.",
+    "displaced_one": "{{count}} livro de uma prateleira removida vai para a caixa de livros soltos.",
+    "displaced_other": "{{count}} livros de prateleiras removidas vão para a caixa de livros soltos.",
+    "deleteTitle": "Excluir {{name}}?",
+    "deleteText_zero": "Não há livros nele.",
+    "deleteText_one": "O livro dele continua na coleção, fora das estantes.",
+    "deleteText_other": "Os {{count}} livros dele continuam na coleção, fora das estantes.",
+    "wholeLoad": "O móvel todo aguenta (kg)",
+    "wholeLoadHint": "Em prateleira de parede, o que os suportes e a parede aguentam."
+  },
+  "kind": {
+    "shelf": "Estante aberta",
+    "cabinet": "Armário com portas de vidro",
+    "closet": "Armário com portas de madeira"
+  },
+  "finish": {
+    "oak": "Carvalho",
+    "walnut": "Nogueira",
+    "birch": "Bétula",
+    "white": "Branco",
+    "black": "Preto"
+  },
+  "preset": {
+    "bookcase": "Estante",
+    "wide": "Estante dupla",
+    "cube": "Nichos",
+    "low": "Estante baixa",
+    "cabinet": "Cristaleira",
+    "wall": "Prateleira",
+    "closet": "Armário"
+  },
+  "place": {
+    "none": "Fora das estantes",
+    "shelf": "Prateleira {{row}}",
+    "cell": "Prateleira {{row}}, coluna {{col}}",
+    "nth": "{{n}}º da esquerda"
+  },
+  "shelf": {
+    "label": "{{shelf}}: {{count}} livros",
+    "addHere": "Adicionar um livro em {{shelf}}"
+  },
+  "tray": {
+    "title_one": "{{count}} livro fora das estantes: arraste para o lugar dele",
+    "title_other": "{{count}} livros fora das estantes: arraste para o lugar deles"
+  },
+  "panel": {
+    "books_one": "{{count}} livro",
+    "books_other": "{{count}} livros",
+    "known_zero": "todos os pesos estimados",
+    "known_one": "{{count}} com peso conhecido",
+    "known_other": "{{count}} com peso conhecido",
+    "full": "{{share}} cheia",
+    "ofLimit": "{{share}} do limite",
+    "overfull": "Faltam {{cm}} cm para caberem todos os livros",
+    "overweight": "Mais pesada do que a prateleira aguenta",
+    "tooBig_one": "{{title}} não cabe",
+    "tooBig_other": "{{title}} e outros não cabem ({{count}})",
+    "rough": "Os pesos são aproximados: um livro pode errar 20% ou mais, uma prateleira cheia costuma errar menos. Deixe uma folga.",
+    "near": "Perto do que esta prateleira aguenta",
+    "wholeLimit": "{{share}} dos {{limit}} que o móvel aguenta",
+    "noLimits": "Defina quanto peso as prateleiras aguentam (no lápis acima) para ser avisado antes que fiquem pesadas demais."
+  },
+  "format": {
+    "issue": "Gibi",
+    "manga": "Mangá",
+    "trade": "Quadrinho, capa cartão",
+    "comicHardcover": "Quadrinho, capa dura",
+    "paperback": "Livro, capa comum",
+    "hardcover": "Livro, capa dura"
+  },
+  "paper": {
+    "usual": "O de costume ({{paper}})",
+    "pulp": "Jornal",
+    "uncoated": "Offset ou pólen",
+    "coated": "Couché"
+  },
+  "book": {
+    "title": "Título",
+    "series": "Série",
+    "number": "Número",
+    "range_one": "Adiciona {{count}} volume.",
+    "range_other": "Adiciona {{count}} volumes, um para cada número.",
+    "place": "Lugar",
+    "format": "Formato",
+    "paper": "Papel",
+    "pages": "Páginas",
+    "height": "Altura (cm)",
+    "width": "Largura (cm)",
+    "thickness": "Espessura (cm)",
+    "weight": "Peso (g)",
+    "spine": "Cor da lombada",
+    "known": "{{weight}} e {{thickness}} de espessura.",
+    "estimated": "{{weight}} e {{thickness}} de espessura, pelo tamanho, páginas e papel. Para o valor exato, pese o livro.",
+    "authors": "Autores",
+    "publisher": "Editora",
+    "year": "Ano",
+    "notes": "Notas",
+    "changeCover": "Trocar a capa",
+    "show": "Mostrar na estante",
+    "source": "Dados de {{source}}.",
+    "deleteTitle": "Excluir {{title}}?",
+    "deleteText": "O livro sai da coleção de vez. Para só tirar da estante, mude o lugar dele."
+  },
+  "add": {
+    "title": "Adicionar livros",
+    "text": "Encontre em um banco de dados público ou escreva você mesmo.",
+    "code": "ISBN",
+    "books": "Livros",
+    "issues": "Gibis",
+    "hand": "À mão",
+    "scan": "Ler o código de barras",
+    "isbn": "ISBN",
+    "isbnHint": "O número embaixo do código de barras. Um leitor USB também funciona aqui.",
+    "look": "Procurar",
+    "looking": "Procurando…",
+    "search": "Buscar",
+    "titleOrAuthor": "Título ou autor",
+    "seriesName": "Série",
+    "nothing": "Nada encontrado. Tente outras palavras ou adicione à mão.",
+    "check": "De {{source}}. Confira antes de adicionar: as medidas nos bancos públicos às vezes estão erradas.",
+    "next": "Adicionar e continuar",
+    "save": "Adicionar",
+    "added_one": "{{count}} livro adicionado",
+    "added_other": "{{count}} livros adicionados",
+    "noCover": "A capa não foi baixada: {{error}}"
+  },
+  "collection": {
+    "search": "Título, autor, ISBN…",
+    "where": "Cômodo",
+    "everywhere": "Em todo lugar",
+    "sort": "Ordem",
+    "nothing": "Nenhum livro corresponde.",
+    "emptyTitle": "Nenhum livro ainda",
+    "emptyText": "Adicione por ISBN, por nome, ou uma série inteira de uma vez à mão."
+  },
+  "sort": {
+    "title": "Por título",
+    "authors": "Por autor",
+    "heavy": "Mais pesados primeiro",
+    "tall": "Mais altos primeiro"
+  },
+  "settings": {
+    "language": "Idioma",
+    "system": "O mesmo do sistema"
+  },
+  "backup": {
+    "title": "Backup",
+    "text": "A coleção fica só neste aparelho. Salve em um arquivo para guardar ou para abrir em outro aparelho.",
+    "save": "Salvar em um arquivo",
+    "restore": "Abrir um backup",
+    "restored": "Backup restaurado",
+    "confirmTitle": "Substituir esta coleção?",
+    "confirmText_zero": "O backup toma o lugar das estantes deste aparelho.",
+    "confirmText_one": "O backup toma o lugar de tudo o que está aqui, inclusive {{count}} livro. Não dá para desfazer.",
+    "confirmText_other": "O backup toma o lugar de tudo o que está aqui, inclusive {{count}} livros. Não dá para desfazer.",
+    "replace": "Substituir"
+  },
+  "sources": {
+    "title": "De onde vêm os dados dos livros",
+    "text": "Procurar um livro envia a estes sites o ISBN ou as palavras digitadas, e nada mais sobre a sua coleção.",
+    "openLibrary": "Livros e capas do mundo todo",
+    "brasilApi": "Livros com ISBN brasileiro",
+    "comicsOrg": "Edições de quadrinhos"
+  },
+  "errors": {
+    "open": "Não foi possível abrir a coleção: {{error}}",
+    "network": "Não foi possível acessar o banco de dados. Confira a conexão e tente de novo.",
+    "busy": "O banco de dados está recebendo pedidos demais. Tente de novo em um minuto.",
+    "unavailable": "O banco de dados não está respondendo direito. Tente mais tarde.",
+    "notFound": "Não encontrado. Busque pelo nome ou adicione à mão.",
+    "badIsbn": "Esse ISBN não é válido. Confira os dígitos.",
+    "badImage": "O app não consegue ler essa imagem. Use JPEG, PNG ou WebP.",
+    "tooLarge": "Esse arquivo é grande demais.",
+    "badAddress": "O endereço dessa capa não é permitido.",
+    "notABackup": "Esse arquivo não é um backup do Onkita.",
+    "noTitle": "O livro precisa de um título.",
+    "badSize": "Essas medidas não formam uma prateleira.",
+    "noCamera": "A câmera não está permitida. Permita nas configurações do Android para o Onkita."
+  },
+  "load": {
+    "over": "Peso demais",
+    "near": "Perto do limite",
+    "with": "Com isso, a prateleira fica com {{weight}} de {{limit}}.",
+    "noLimit": "Com isso, a prateleira fica com {{weight}}. O limite dela não foi definido.",
+    "wholeWith": "{{name}} ficaria com {{weight}} de {{limit}} no total.",
+    "tooTall": "Mais alto do que esta prateleira.",
+    "shelfOver": "{{name}}, prateleira {{row}} agora tem {{weight}}. O limite dela é {{limit}}.",
+    "wholeOver": "{{name}} agora tem {{weight}} no total. O limite é {{limit}}."
+  }
+}

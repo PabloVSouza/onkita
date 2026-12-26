@@ -1,0 +1,244 @@
+{
+  "common": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "back": "Back",
+    "edit": "Edit"
+  },
+  "nav": {
+    "shelves": "Shelves",
+    "collection": "Collection",
+    "settings": "Settings"
+  },
+  "zoom": {
+    "in": "Zoom in",
+    "out": "Zoom out"
+  },
+  "welcome": {
+    "title": "Where do your books live?",
+    "text": "Name a room, add the shelves and cabinets in it, then fill them. Onkita draws them to scale and adds up the weight.",
+    "start": "Add the first room"
+  },
+  "room": {
+    "new": "New room",
+    "edit": "Edit room",
+    "text": "A room, or any place that holds shelves.",
+    "name": "Name",
+    "example": "Office",
+    "emptyTitle": "{{room}} has no shelves yet",
+    "emptyText": "Start from a common size and adjust it with a measuring tape.",
+    "deleteTitle": "Delete {{name}}?",
+    "deleteText_zero": "The room is empty.",
+    "deleteText_one": "Its shelf or cabinet is deleted too. The books stay in the collection, on no shelf.",
+    "deleteText_other": "Its {{count}} shelves and cabinets are deleted too. The books stay in the collection, on no shelf."
+  },
+  "furniture": {
+    "add": "Add furniture",
+    "new": "New furniture",
+    "open": "See it close up",
+    "start": "Pick the closest one. You can change every measure next.",
+    "text": "Measure the free space inside, without the boards.",
+    "name": "Name",
+    "room": "Room",
+    "kind": "Kind",
+    "finish": "Finish",
+    "columns": "Columns",
+    "width": "Column width (cm)",
+    "depth": "Depth (cm)",
+    "rowHeight": "Height (cm)",
+    "rowLoad": "Holds (kg)",
+    "unknown": "Not known",
+    "copyRow": "Add a shelf like this one",
+    "removeRow": "Remove this shelf",
+    "outside": "About {{width}} wide and {{height}} tall outside.",
+    "loadHint": "For the weight each shelf holds, use the manufacturer's number.",
+    "displaced_one": "{{count}} book on a removed shelf goes to the box of loose books.",
+    "displaced_other": "{{count}} books on removed shelves go to the box of loose books.",
+    "deleteTitle": "Delete {{name}}?",
+    "deleteText_zero": "There are no books on it.",
+    "deleteText_one": "Its book stays in the collection, on no shelf.",
+    "deleteText_other": "Its {{count}} books stay in the collection, on no shelf.",
+    "wholeLoad": "The whole piece holds (kg)",
+    "wholeLoadHint": "For a wall shelf, what its brackets and the wall hold."
+  },
+  "kind": {
+    "shelf": "Open shelves",
+    "cabinet": "Cabinet with glass doors",
+    "closet": "Closet with wooden doors"
+  },
+  "finish": {
+    "oak": "Oak",
+    "walnut": "Walnut",
+    "birch": "Birch",
+    "white": "White",
+    "black": "Black"
+  },
+  "preset": {
+    "bookcase": "Bookcase",
+    "wide": "Double bookcase",
+    "cube": "Cube shelves",
+    "low": "Low shelf",
+    "cabinet": "Glass cabinet",
+    "wall": "Wall shelf",
+    "closet": "Closet"
+  },
+  "place": {
+    "none": "On no shelf",
+    "shelf": "Shelf {{row}}",
+    "cell": "Shelf {{row}}, column {{col}}",
+    "nth": "No. {{n}} from the left"
+  },
+  "shelf": {
+    "label": "{{shelf}}: {{count}} books",
+    "addHere": "Add a book to {{shelf}}"
+  },
+  "tray": {
+    "title_one": "{{count}} book on no shelf: drag it to its place",
+    "title_other": "{{count}} books on no shelf: drag them to their place"
+  },
+  "panel": {
+    "books_one": "{{count}} book",
+    "books_other": "{{count}} books",
+    "known_zero": "all weights estimated",
+    "known_one": "{{count}} with a known weight",
+    "known_other": "{{count}} with a known weight",
+    "full": "{{share}} full",
+    "ofLimit": "{{share}} of its limit",
+    "overfull": "The books need {{cm}} cm more than there is",
+    "overweight": "Heavier than this shelf holds",
+    "tooBig_one": "{{title}} doesn't fit",
+    "tooBig_other": "{{title}} and others don't fit ({{count}})",
+    "rough": "Weights are rough: one book can be off by 20% or more, a full shelf usually by less. Leave a margin.",
+    "near": "Close to what this shelf holds",
+    "wholeLimit": "{{share}} of the {{limit}} the whole piece holds",
+    "noLimits": "Set how much weight the shelves hold (the pencil above) to be warned before they get too heavy."
+  },
+  "format": {
+    "issue": "Comic issue",
+    "manga": "Manga volume",
+    "trade": "Comic, softcover",
+    "comicHardcover": "Comic, hardcover",
+    "paperback": "Book, softcover",
+    "hardcover": "Book, hardcover"
+  },
+  "paper": {
+    "usual": "Usual ({{paper}})",
+    "pulp": "Pulp",
+    "uncoated": "Uncoated",
+    "coated": "Glossy"
+  },
+  "book": {
+    "title": "Title",
+    "series": "Series",
+    "number": "Number",
+    "range_one": "Adds {{count}} volume.",
+    "range_other": "Adds {{count}} volumes, one for each number.",
+    "place": "Place",
+    "format": "Format",
+    "paper": "Paper",
+    "pages": "Pages",
+    "height": "Height (cm)",
+    "width": "Width (cm)",
+    "thickness": "Thickness (cm)",
+    "weight": "Weight (g)",
+    "spine": "Spine color",
+    "known": "{{weight}} and {{thickness}} thick.",
+    "estimated": "{{weight}} and {{thickness}} thick, from its size, pages and paper. Weigh it to be exact.",
+    "authors": "Authors",
+    "publisher": "Publisher",
+    "year": "Year",
+    "notes": "Notes",
+    "changeCover": "Change the cover",
+    "show": "Show on the shelf",
+    "source": "Data from {{source}}.",
+    "deleteTitle": "Delete {{title}}?",
+    "deleteText": "It leaves the collection for good. To only take it off the shelf, change its place."
+  },
+  "add": {
+    "title": "Add books",
+    "text": "Find it in a public database or write it yourself.",
+    "code": "ISBN",
+    "books": "Books",
+    "issues": "Issues",
+    "hand": "By hand",
+    "scan": "Scan the barcode",
+    "isbn": "ISBN",
+    "isbnHint": "The number under the barcode. A USB scanner works here too.",
+    "look": "Look up",
+    "looking": "Looking…",
+    "search": "Search",
+    "titleOrAuthor": "Title or author",
+    "seriesName": "Series",
+    "nothing": "Nothing found. Try other words, or add it by hand.",
+    "check": "From {{source}}. Check it before adding: sizes in public databases are sometimes wrong.",
+    "next": "Add and go on",
+    "save": "Add",
+    "added_one": "{{count}} book added",
+    "added_other": "{{count}} books added",
+    "noCover": "The cover didn't download: {{error}}"
+  },
+  "collection": {
+    "search": "Title, author, ISBN…",
+    "where": "Room",
+    "everywhere": "Everywhere",
+    "sort": "Order",
+    "nothing": "No book matches.",
+    "emptyTitle": "No books yet",
+    "emptyText": "Add them by ISBN, by name, or a whole series at once by hand."
+  },
+  "sort": {
+    "title": "By title",
+    "authors": "By author",
+    "heavy": "Heaviest first",
+    "tall": "Tallest first"
+  },
+  "settings": {
+    "language": "Language",
+    "system": "Same as the system"
+  },
+  "backup": {
+    "title": "Backup",
+    "text": "The collection is only on this device. Save it to a file to keep it safe or to open it on another device.",
+    "save": "Save to a file",
+    "restore": "Open a backup",
+    "restored": "Backup restored",
+    "confirmTitle": "Replace this collection?",
+    "confirmText_zero": "The backup takes the place of the shelves on this device.",
+    "confirmText_one": "The backup takes the place of everything here, {{count}} book included. This can't be undone.",
+    "confirmText_other": "The backup takes the place of everything here, {{count}} books included. This can't be undone.",
+    "replace": "Replace"
+  },
+  "sources": {
+    "title": "Where the book data comes from",
+    "text": "Looking up a book sends its ISBN or the words you type to these sites, and nothing else about your collection.",
+    "openLibrary": "Books and covers from around the world",
+    "brasilApi": "Books with a Brazilian ISBN",
+    "comicsOrg": "Comic issues"
+  },
+  "errors": {
+    "open": "The collection couldn't be opened: {{error}}",
+    "network": "The database couldn't be reached. Check the connection and try again.",
+    "busy": "The database is getting too many requests. Try again in a minute.",
+    "unavailable": "The database isn't answering properly. Try again later.",
+    "notFound": "Not found. Search by name, or add it by hand.",
+    "badIsbn": "That isn't a valid ISBN. Check the digits.",
+    "badImage": "That file isn't a picture the app can read. Use JPEG, PNG or WebP.",
+    "tooLarge": "That file is too large.",
+    "badAddress": "That cover's address isn't allowed.",
+    "notABackup": "That file isn't an Onkita backup.",
+    "noTitle": "A book needs a title.",
+    "badSize": "Those measures don't make a shelf.",
+    "noCamera": "The camera isn't allowed. Allow it in Android's settings for Onkita."
+  },
+  "load": {
+    "over": "Too heavy",
+    "near": "Near its limit",
+    "with": "With this, the shelf holds {{weight}} of {{limit}}.",
+    "noLimit": "With this, the shelf holds {{weight}}. Its limit isn't set.",
+    "wholeWith": "{{name}} would hold {{weight}} of {{limit}} in all.",
+    "tooTall": "Taller than this shelf.",
+    "shelfOver": "{{name}}, shelf {{row}} now holds {{weight}}. Its limit is {{limit}}.",
+    "wholeOver": "{{name}} now holds {{weight}} in all. Its limit is {{limit}}."
+  }
+}

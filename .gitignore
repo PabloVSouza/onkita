@@ -1,0 +1,10 @@
+node_modules/
+dist/
+*.tsbuildinfo
+.vite/
+src-tauri/target/
+src-tauri/gen/schemas/
+.DS_Store
+*.log
+*.jks
+key.properties

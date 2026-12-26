@@ -1,0 +1,36 @@
+[package]
+name = "onkita"
+version = "0.1.0"
+edition = "2021"
+description = "A home for your comics and books: shelves drawn to scale, with their weight"
+license = "GPL-3.0-or-later"
+
+[lib]
+name = "onkita_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+tauri-plugin-fs = "2"
+tauri-plugin-opener = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rusqlite = { version = "0.37", features = ["bundled"] }
+reqwest = { version = "0.13", default-features = false, features = ["rustls", "json", "query"] }
+tokio = { version = "1", features = ["macros"] }
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "webp"] }
+base64 = "0.22"
+
+[target.'cfg(target_os = "android")'.dependencies]
+tauri-plugin-barcode-scanner = "2"
+# root certificates (reqwest's platform verifier needs Java-side setup there)
+webpki-root-certs = "1"
+
+[profile.release]
+opt-level = "s"
+lto = true
+strip = true

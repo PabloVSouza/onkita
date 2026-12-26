@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c4a43"/><stop offset="1" stop-color="#142420"/></linearGradient>
+    <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d79a5b"/><stop offset="1" stop-color="#a5672f"/></linearGradient>
+  </defs>
+  <rect x="64" y="64" width="896" height="896" rx="208" fill="url(#wall)"/>
+  <rect x="176" y="400" width="92" height="348" rx="14" fill="#efb443"/><rect x="176" y="456" width="92" height="28" fill="#142420"/>
+  <rect x="280" y="336" width="84" height="412" rx="14" fill="#f3e6cf"/><rect x="306" y="392" width="32" height="200" rx="12" fill="#2c4a43"/>
+  <rect x="660" y="336" width="84" height="412" rx="14" fill="#58a6a0"/><rect x="660" y="396" width="84" height="28" fill="#142420"/><rect x="660" y="640" width="84" height="28" fill="#142420"/>
+  <rect x="756" y="400" width="92" height="348" rx="14" fill="#f3e6cf"/><rect x="756" y="652" width="92" height="28" fill="#f0654a"/>
+  <path d="M512 716C470 628 372 520 372 384a140 140 0 0 1 280 0c0 136-98 244-140 332z" fill="#f0654a"/>
+  <circle cx="512" cy="384" r="62" fill="#142420"/>
+  <rect x="140" y="748" width="744" height="72" rx="20" fill="url(#wood)"/>
+</svg>

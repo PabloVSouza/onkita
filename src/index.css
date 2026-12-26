@@ -1,0 +1,168 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/bricolage-grotesque";
+@import "@fontsource/bangers/latin-400.css";
+@import "@fontsource/oswald/latin-500.css";
+@import "@fontsource/bitter/latin-600.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* One theme: a reading room at night. Deep greens for the walls, a red bookmark for primary
+   actions, brass for the current place and focus. The icon (src-tauri/icon.svg) uses the same
+   colors. */
+:root {
+  --radius: 0.75rem;
+  --background: #101a18;
+  --foreground: #f1ece0;
+  --card: #172421;
+  --card-foreground: #f1ece0;
+  --popover: #1b2a26;
+  --popover-foreground: #f1ece0;
+  --primary: #f0654a;
+  --primary-foreground: #1d0905;
+  --secondary: #1f302c;
+  --secondary-foreground: #f1ece0;
+  --muted: #1f302c;
+  --muted-foreground: #9db0a9;
+  --accent: #294039;
+  --accent-foreground: #f1ece0;
+  --destructive: #ff6b81;
+  --border: rgb(255 255 255 / 0.08);
+  --input: rgb(255 255 255 / 0.12);
+  --ring: #efb443;
+}
+
+@theme inline {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-display);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-brass: #efb443;
+  --color-teal: #58a6a0;
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    @apply overflow-hidden bg-background font-sans text-foreground antialiased select-none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  ::selection {
+    @apply bg-brass/30;
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-accent;
+    border: 3px solid transparent;
+    background-clip: padding-box;
+  }
+}
+
+/* The room: a painted wall under a lamp, a skirting board and a wooden floor. */
+@utility wall {
+  background:
+    radial-gradient(ellipse 70% 90% at 50% -10%, rgb(255 214 150 / 0.2), transparent 70%),
+    linear-gradient(#24403a, #1b312c);
+}
+@utility room-floor {
+  background:
+    linear-gradient(rgb(0 0 0 / 0.45), transparent 40%),
+    repeating-linear-gradient(90deg, rgb(0 0 0 / 0.18) 0 1px, transparent 1px 140px),
+    linear-gradient(#6b452a, #43291a);
+  border-top: 7px solid #e6dcc6;
+  box-shadow: inset 0 3px 0 rgb(0 0 0 / 0.35);
+}
+
+/* Furniture finishes: --wood is the lit face of the boards, --wood-dark the back panel. */
+[data-finish="oak"] {
+  --wood: #c08a50;
+  --wood-dark: #5d3f22;
+}
+[data-finish="walnut"] {
+  --wood: #7a4d30;
+  --wood-dark: #351f12;
+}
+[data-finish="birch"] {
+  --wood: #dcc095;
+  --wood-dark: #7d6647;
+}
+[data-finish="white"] {
+  --wood: #ece9e1;
+  --wood-dark: #8f9390;
+}
+[data-finish="black"] {
+  --wood: #3b3d3f;
+  --wood-dark: #17191a;
+}
+@utility wood {
+  background-color: var(--wood);
+  background-image:
+    repeating-linear-gradient(91deg, rgb(0 0 0 / 0.05) 0 1px, transparent 1px 7px, rgb(255 255 255 / 0.05) 7px 8px, transparent 8px 19px),
+    linear-gradient(rgb(255 255 255 / 0.12), rgb(0 0 0 / 0.08));
+}
+/* A compartment, seen into: dark at the top and the sides, where the light doesn't reach. */
+@utility recess {
+  background-color: var(--wood-dark);
+  box-shadow:
+    inset 0 14px 18px -6px rgb(0 0 0 / 0.55),
+    inset 10px 0 14px -8px rgb(0 0 0 / 0.5),
+    inset -10px 0 14px -8px rgb(0 0 0 / 0.5);
+}
+@utility glass {
+  background: linear-gradient(115deg, rgb(255 255 255 / 0.13) 0 12%, transparent 12% 20%, rgb(255 255 255 / 0.08) 20% 26%, transparent 26%);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12);
+}
+/* A book's back: rounded by light and shade over its own color. */
+@utility spine-shade {
+  background-image: linear-gradient(90deg, rgb(0 0 0 / 0.38), rgb(255 255 255 / 0.2) 22%, transparent 48%, rgb(0 0 0 / 0.34));
+}
+
+@keyframes found {
+  50% {
+    transform: translateY(-14%);
+  }
+}
+@utility found {
+  z-index: 10;
+  outline: 2px solid var(--color-brass);
+  animation: found 0.9s ease-in-out 3;
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
