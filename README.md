@@ -81,13 +81,22 @@ less. For the weight a shelf holds, use its manufacturer's number and leave a ma
 | Barcode with the camera | – | – | ✅ |
 
 ✅ means built in, not yet widely tested: Onkita is new and developed on a Mac, and it
-still needs testing on Windows and on Android devices. It needs macOS 13 or later, or
-Android 7 or later.
+still needs testing on Windows and on Android devices.
 
 ## Getting started
 
-There is no release to download yet. For now, [build it from source](#building-from-source),
-then:
+Download the app from the [releases page](https://github.com/PabloVSouza/onkita/releases):
+
+| System | File |
+|---|---|
+| macOS 13 or later (Apple Silicon and Intel) | `-mac-universal.dmg` |
+| Windows 10 and 11 (x64) | `-windows-x64-setup.exe` |
+| Android 7 or later (arm64) | `-android-arm64.apk` |
+
+The desktop apps aren't signed by Apple or Microsoft. On macOS, the first time, open System
+Settings → Privacy & Security and choose **Open Anyway**. On Windows, choose SmartScreen's
+**More info** → **Run anyway**. On Android, allow your browser or file manager to install apps
+when it asks. Then:
 
 1. **Add a room,** and the furniture in it. Start from a common size and adjust it with a
    measuring tape.

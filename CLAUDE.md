@@ -38,6 +38,11 @@ cd src-tauri && cargo test            # add `-- --ignored` to ask the real datab
 npx tauri android build --apk --target aarch64   # needs ANDROID_HOME and NDK_HOME
 ```
 
+Releasing: `tools/version.sh set X.Y.Z`, add the `## X.Y.Z` section to `CHANGELOG.md` (it becomes
+the release notes), commit, then push the tag `vX.Y.Z` (stable) or `vX.Y.Z-beta.N` (prerelease).
+`.github/workflows/release.yml` builds every system and publishes. The Android key is in the
+repository's secrets; an installed app only updates from an APK with the same key.
+
 `ONKITA_DATA=<folder>` runs the app on another data folder, so tests don't touch a collection.
 
 ## Hard rules
