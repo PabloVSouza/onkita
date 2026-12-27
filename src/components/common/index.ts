@@ -6,3 +6,4 @@ export * from "@/components/common/Field";
 export * from "@/components/common/ItemCover";
 export * from "@/components/common/Meter";
 export * from "@/components/common/NumberInput";
+export * from "@/components/common/Scanner";

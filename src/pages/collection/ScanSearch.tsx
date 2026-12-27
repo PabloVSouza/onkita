@@ -1,17 +1,22 @@
 import { ScanBarcode } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { toast } from "sonner";
+import { Scanner } from "@/components/common";
 import { Button } from "@/components/ui";
-import { errorText, NO_FILTERS, scanBarcode } from "@/lib";
+import { useScanner } from "@/hooks";
+import { NO_FILTERS } from "@/lib";
 import { setFilters } from "@/stores";
 
 /** Finds a book of the collection by its barcode, with the camera (Android). */
 export function ScanSearch() {
   const { t } = useTranslation();
+  const { open, scan } = useScanner((text) => setFilters({ ...NO_FILTERS, text }));
   const label = t("collection.scan");
   return (
-    <Button size="icon" variant="secondary" aria-label={label} title={label} onClick={() => scanBarcode().then((text) => setFilters({ ...NO_FILTERS, text }), (e) => toast.error(errorText(e)))}>
-      <ScanBarcode />
-    </Button>
+    <>
+      <Button size="icon" variant="secondary" aria-label={label} title={label} onClick={() => void scan()}>
+        <ScanBarcode />
+      </Button>
+      <Scanner open={open} />
+    </>
   );
 }

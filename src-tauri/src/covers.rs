@@ -4,16 +4,16 @@ use crate::http;
 use image::{codecs::jpeg::JpegEncoder, DynamicImage, ImageReader, Limits};
 use std::io::Cursor;
 
-const HOST: &str = "https://covers.openlibrary.org/";
+const HOSTS: [&str; 2] = ["https://covers.openlibrary.org/", "https://rnod.bnportugal.gov.pt/"];
 const MAX_BYTES: usize = 20 << 20;
 const MAX_WIDTH: u32 = 400;
 const MAX_HEIGHT: u32 = 600;
 
 pub async fn download(url: &str) -> Result<Vec<u8>, String> {
-    if !url.starts_with(HOST) {
+    if !HOSTS.iter().any(|host| url.starts_with(host)) {
         return Err("badAddress".into());
     }
-    let reply = http::client()?.get(url).send().await.map_err(|_| "network".to_string())?;
+    let reply = http::send(http::client()?.get(url)).await?;
     http::read_limited(reply.error_for_status().map_err(|_| "notFound".to_string())?, MAX_BYTES).await
 }
 

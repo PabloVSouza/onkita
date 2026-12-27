@@ -11,7 +11,7 @@
 <p align="center">
   <a href="https://github.com/PabloVSouza/onkita/releases"><img src="https://img.shields.io/github/v/release/PabloVSouza/onkita?include_prereleases&label=release" alt="Latest release"></a>
   <a href="https://github.com/PabloVSouza/onkita/actions/workflows/ci.yml"><img src="https://github.com/PabloVSouza/onkita/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <img src="https://img.shields.io/badge/platforms-macOS%20%7C%20Windows%20%7C%20Android-2f7f79" alt="Platforms: macOS, Windows and Android">
+  <img src="https://img.shields.io/badge/platforms-macOS%20%7C%20Windows%20%7C%20Linux%20%7C%20Android-2f7f79" alt="Platforms: macOS, Windows, Linux and Android">
   <a href="https://tauri.app"><img src="https://img.shields.io/badge/Tauri-2-24C8DB?logo=tauri&logoColor=white" alt="Made with Tauri 2"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0--or--later-blue" alt="License: GPL-3.0-or-later"></a>
 </p>
@@ -75,15 +75,15 @@ less. For the weight a shelf holds, use its manufacturer's number and leave a ma
 
 ## Platforms
 
-| | macOS | Windows | Android |
-|---|---|---|---|
-| Shelves, weights, search and filters | ✅ | ✅ | ✅ |
-| ISBN typed or from a USB scanner | ✅ | ✅ | ✅ |
-| Book from a photo of its cover or barcode | ✅ | – | ✅ |
-| Barcode with the camera | – | – | ✅ |
+| | macOS | Windows | Linux | Android |
+|---|---|---|---|---|
+| Shelves, weights, search and filters | ✅ | ✅ | ✅ | ✅ |
+| ISBN typed or from a USB scanner | ✅ | ✅ | ✅ | ✅ |
+| Book from a photo of its cover or barcode | ✅ | – | – | ✅ |
+| Barcode with the camera | – | – | – | ✅ |
 
 ✅ means built in, not yet widely tested: Onkita is new and developed on a Mac, and it
-still needs testing on Windows and on Android devices.
+still needs testing on Windows, Linux and Android devices.
 
 ## Getting started
 
@@ -93,11 +93,14 @@ Download the app from the [releases page](https://github.com/PabloVSouza/onkita/
 |---|---|
 | macOS 13 or later (Apple Silicon and Intel) | `-mac-universal.dmg` |
 | Windows 10 and 11 (x64) | `-windows-x64-setup.exe` |
+| Linux (x64), any recent distribution | `-linux-x64.AppImage` |
+| Debian 12, Ubuntu 22.04 or later (x64) | `-linux-x64.deb` |
 | Android 7 or later (arm64) | `-android-arm64.apk` |
 
 The desktop apps aren't signed by Apple or Microsoft. On macOS, the first time, open System
 Settings → Privacy & Security and choose **Open Anyway**. On Windows, choose SmartScreen's
-**More info** → **Run anyway**. On Android, allow your browser or file manager to install apps
+**More info** → **Run anyway**. On Linux, make the AppImage executable
+(`chmod +x`) and open it. On Android, allow your browser or file manager to install apps
 when it asks. Then:
 
 1. **Add a room,** and the furniture in it. Start from a common size and adjust it with a
@@ -128,8 +131,11 @@ with your system and the steps that lead to it.
 ## Book data and privacy
 
 Book data comes from [Open Library](https://openlibrary.org),
-[BrasilAPI](https://brasilapi.com.br) and the
-[Grand Comics Database](https://www.comics.org), whose data is under
+[BrasilAPI](https://brasilapi.com.br),
+[Inventaire](https://inventaire.io), the
+[Grand Comics Database](https://www.comics.org) and library catalogues of France, Germany, Italy,
+Norway, Poland, Portugal, Spain, Sweden and Switzerland, all listed in Settings. Data from
+the Grand Comics Database is under
 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). They receive what
 you search for.
 

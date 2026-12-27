@@ -3,9 +3,16 @@ package dev.pablosouza.onkita
 import android.app.Activity
 import android.graphics.BitmapFactory
 import android.util.Base64
+import android.view.ViewGroup
+import android.webkit.WebView
+import androidx.camera.core.FocusMeteringAction
+import androidx.camera.view.PreviewView
+import androidx.core.content.ContextCompat
+import androidx.core.view.children
 import app.tauri.annotation.Command
 import app.tauri.annotation.InvokeArg
 import app.tauri.annotation.TauriPlugin
+import app.tauri.barcodescanner.BarcodeScannerPlugin
 import app.tauri.plugin.Invoke
 import app.tauri.plugin.JSArray
 import app.tauri.plugin.JSObject
@@ -23,9 +30,23 @@ class ReadArgs {
   lateinit var data: String
 }
 
+/** A point of the page, from 0 to 1. */
+@InvokeArg
+class FocusArgs {
+  var x: Float = 0.5f
+  var y: Float = 0.5f
+}
+
 /** Reads the text and book barcodes in a photo on the device, for `src-tauri/src/ocr.rs`. */
 @TauriPlugin
-class OcrPlugin(activity: Activity) : Plugin(activity) {
+class OcrPlugin(private val activity: Activity) : Plugin(activity) {
+  private var webView: WebView? = null
+
+  override fun load(webView: WebView) {
+    super.load(webView)
+    this.webView = webView
+  }
+
   private val reader by lazy { TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS) }
   private val barcodes by lazy {
     BarcodeScanning.getClient(BarcodeScannerOptions.Builder().setBarcodeFormats(Barcode.FORMAT_EAN_13).build())
@@ -55,6 +76,24 @@ class OcrPlugin(activity: Activity) : Plugin(activity) {
         }
       }
       invoke.resolve(JSObject().apply { put("lines", lines) })
+    }
+  }
+
+  /** Focuses the barcode scanner's camera, which has no such command, on what was touched. */
+  @Command
+  fun focus(invoke: Invoke) {
+    val args = invoke.parseArgs(FocusArgs::class.java)
+    activity.runOnUiThread {
+      val camera = BarcodeScannerPlugin.getActiveCamera()
+      val picture = (webView?.parent as? ViewGroup)?.children?.filterIsInstance<PreviewView>()?.lastOrNull()
+      if (camera == null || picture == null) return@runOnUiThread invoke.reject("noCamera")
+      val point = picture.meteringPointFactory.createPoint(args.x * picture.width, args.y * picture.height)
+      val focusing = camera.cameraControl.startFocusAndMetering(FocusMeteringAction.Builder(point).build())
+      focusing.addListener({
+        // it fails when another touch, or closing the camera, comes first
+        val focused = runCatching { focusing.get().isFocusSuccessful }.getOrDefault(false)
+        invoke.resolve(JSObject().apply { put("focused", focused) })
+      }, ContextCompat.getMainExecutor(activity))
     }
   }
 

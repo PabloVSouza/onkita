@@ -91,6 +91,19 @@
   }
 }
 
+/* While scanning, the camera is under the page (lib/scanBarcode.ts): only the scanner is drawn. */
+html[data-scanning],
+html[data-scanning] body {
+  background: transparent !important;
+}
+html[data-scanning] body * {
+  visibility: hidden;
+}
+html[data-scanning] [data-scanner],
+html[data-scanning] [data-scanner] * {
+  visibility: visible;
+}
+
 /* The room: a painted wall under a lamp, a skirting board and a wooden floor. */
 @utility wall {
   background:
@@ -159,6 +172,23 @@
   z-index: 10;
   outline: 2px solid var(--color-brass);
   animation: found 0.9s ease-in-out 3;
+}
+@keyframes focus-ring {
+  from {
+    transform: scale(1.4);
+  }
+  30%,
+  70% {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@utility focus-ring {
+  opacity: 0;
+  animation: focus-ring 1.2s ease-out;
 }
 @media (prefers-reduced-motion: reduce) {
   * {

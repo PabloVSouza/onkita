@@ -48,6 +48,7 @@ pub fn run() {
             commands::search_issues,
             commands::book_details,
             commands::read_text,
+            commands::focus_camera,
             commands::export_backup,
             commands::import_backup,
             updates::check_update,

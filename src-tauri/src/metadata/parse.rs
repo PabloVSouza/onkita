@@ -29,6 +29,20 @@ pub fn isbn13(code: &str) -> Option<String> {
     }
 }
 
+/// The 10 digits of an ISBN of 13; those starting with 979 have none.
+pub fn isbn10(isbn13: &str) -> Option<String> {
+    let body = isbn13.strip_prefix("978")?.get(..9)?;
+    let mut sum = 0;
+    for (i, c) in body.chars().enumerate() {
+        sum += c.to_digit(10)? * (10 - i as u32);
+    }
+    let check = match (11 - sum % 11) % 11 {
+        10 => "X".to_string(),
+        n => n.to_string(),
+    };
+    Some(format!("{body}{check}"))
+}
+
 fn check13(body: &str) -> Option<u32> {
     let mut sum = 0;
     for (i, c) in body.chars().enumerate() {
@@ -106,6 +120,46 @@ pub fn weight(text: &str) -> Option<f64> {
     (10.0..=15_000.0).contains(&grams).then_some(grams)
 }
 
+/// The ISBN a text starts with ("84-376-0494-X (rústica)").
+pub fn isbn_in(text: &str) -> Option<String> {
+    isbn13(text.split_whitespace().next()?.trim_end_matches([':', ';', ',']))
+}
+
+/// The pages of a library record, in any of their languages: "219, [5] p.", "1 vol. (113 p.)",
+/// "335 S.". A set of volumes or a recording has none.
+pub fn pages(text: &str) -> Option<i64> {
+    const PAGES: [&str; 18] =
+        ["p", "pp", "s", "str", "stron", "strony", "sidor", "sider", "sid", "sivua", "seiten", "pag", "pág", "pages", "pagine", "páginas", "pagina's", "side"];
+    let mut count: Option<i64> = None;
+    for word in text.to_lowercase().split_whitespace() {
+        let bare = word.trim_matches(|c: char| !c.is_alphanumeric());
+        if let Ok(n) = bare.parse::<i64>() {
+            // unnumbered pages, in brackets, only count alone
+            if count.is_none() || !word.starts_with('[') {
+                count = Some(count.unwrap_or(0).max(n));
+            }
+        } else if PAGES.contains(&bare) && count.is_some() {
+            break;
+        } else if !bare.is_empty() {
+            count = None;
+        }
+    }
+    count.filter(|n| *n > 0)
+}
+
+/// A library's size: the height, rounded up to the centimetre, and the width when it is unusual
+/// ("26 cm", "24 x 28 cm", "31 cm, 1400 gr.").
+pub fn shelf_size(text: &str) -> (Option<f64>, Option<f64>) {
+    let Some((sizes, _)) = text.rsplit_once("cm") else { return (None, None) };
+    let sizes: Option<Vec<f64>> = sizes.replace("cm", "").split(['x', 'X', '×']).map(|n| n.trim().replace(',', ".").parse().ok()).collect();
+    let mm = |cm: f64| Some(cm * 10.0).filter(|mm| (40.0..=700.0).contains(mm));
+    match sizes.as_deref() {
+        Some([height]) => (mm(*height), None),
+        Some([height, width]) => (mm(*height), mm(*width)),
+        _ => (None, None),
+    }
+}
+
 /// The first year in a date ("April 1, 1995", "[December] 2005").
 pub fn year(date: &str) -> Option<i64> {
     date.split(|c: char| !c.is_ascii_digit()).filter(|n| n.len() == 4).filter_map(|n| n.parse().ok()).find(|y| (1400..=2200).contains(y))
@@ -138,6 +192,9 @@ mod tests {
         assert_eq!(isbn13("978-0-930289-23-2").as_deref(), Some("9780930289232"));
         assert_eq!(isbn13("0930289234").as_deref(), Some("9780930289232"));
         assert_eq!(isbn13("140128471X").as_deref(), Some("9781401284718"));
+        assert_eq!(isbn10("9780930289232").as_deref(), Some("0930289234"));
+        assert_eq!(isbn10("9781401284718").as_deref(), Some("140128471X"));
+        assert_eq!(isbn10("9791032305690"), None);
         assert_eq!(isbn13("9780930289233"), None);
         assert_eq!(isbn13("7891234567895"), None);
         assert_eq!(isbn13("é23456789"), None);
@@ -157,6 +214,19 @@ mod tests {
         assert_eq!(mm("standard Modern Age US"), [Some(260), Some(168), None]);
         assert_eq!(mm("6 5/8 x 10 1/4 in"), [None; 3]);
         assert_eq!(mm("24 cm"), [None; 3]);
+    }
+
+    #[test]
+    fn library_records() {
+        let count = |t: &str| pages(t);
+        assert_eq!([count("219, [5] p."), count("1 vol. (113 p.)"), count("335 S."), count("XII, 341 p.")], [Some(219), Some(113), Some(335), Some(341)]);
+        assert_eq!([count("[64] p."), count("293 sivua :"), count("330, [6] stron ;"), count("95, [2]")], [Some(64), Some(293), Some(330), Some(95)]);
+        assert_eq!([count("3 v."), count("1 recurso en línea"), count("")], [None; 3]);
+        assert_eq!(shelf_size("24 x 28 cm"), (Some(240.0), Some(280.0)));
+        assert_eq!(shelf_size("23.5 cm x 15.5 cm"), (Some(235.0), Some(155.0)));
+        assert_eq!(shelf_size("20,5 cm."), (Some(205.0), None));
+        assert_eq!(shelf_size("31 cm, 1400 gr."), (Some(310.0), None));
+        assert_eq!(shelf_size("in folio"), (None, None));
     }
 
     #[test]

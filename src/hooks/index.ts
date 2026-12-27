@@ -8,5 +8,6 @@ export * from "@/hooks/useLanguageSync";
 export * from "@/hooks/useMoveItems";
 export * from "@/hooks/useOverloadWarning";
 export * from "@/hooks/usePlaceText";
+export * from "@/hooks/useScanner";
 export * from "@/hooks/useSize";
 export * from "@/hooks/useUpdate";

@@ -29,6 +29,8 @@ export const api = {
   bookDetails: (source: string, key: string) => call<BookInfo>("book_details", { source, key }),
   /** The lines of text in a photo (JPEG in base64). */
   readText: (data: string) => call<TextLine[]>("read_text", { data }),
+  /** Focuses the barcode scanner on a point of the page, from 0 to 1 (Android). */
+  focusCamera: (x: number, y: number) => call<boolean>("focus_camera", { x, y }),
   exportBackup: () => call<string>("export_backup"),
   importBackup: (json: string) => call<void>("import_backup", { json }),
   /** A newer release, or null. `betas` null: as the installed version. */

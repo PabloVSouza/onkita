@@ -4,6 +4,16 @@ import { openLink } from "@/lib";
 const SOURCES = [
   { id: "openLibrary", name: "Open Library", url: "https://openlibrary.org" },
   { id: "brasilApi", name: "BrasilAPI", url: "https://brasilapi.com.br" },
+  { id: "inventaire", name: "Inventaire", url: "https://inventaire.io" },
+  { id: "germany", name: "Deutsche Nationalbibliothek", url: "https://www.dnb.de" },
+  { id: "france", name: "Bibliothèque nationale de France (Licence Ouverte)", url: "https://catalogue.bnf.fr" },
+  { id: "italy", name: "OPAC SBN (CC BY 3.0)", url: "https://opac.sbn.it" },
+  { id: "norway", name: "BIBSYS, Sikt (NLOD 2.0)", url: "https://sikt.no" },
+  { id: "poland", name: "Biblioteka Narodowa", url: "https://data.bn.org.pl" },
+  { id: "portugal", name: "PORBASE, Biblioteca Nacional de Portugal", url: "https://porbase.bnportugal.gov.pt" },
+  { id: "spain", name: "Biblioteca Nacional de España", url: "https://www.bne.es" },
+  { id: "sweden", name: "Libris, Kungliga biblioteket", url: "https://libris.kb.se" },
+  { id: "switzerland", name: "swisscovery", url: "https://swisscovery.slsp.ch" },
   { id: "comicsOrg", name: "Grand Comics Database (CC BY-SA 4.0)", url: "https://www.comics.org" },
 ] as const;
 

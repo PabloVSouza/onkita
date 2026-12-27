@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.2
+
+- Books found by ISBN in the libraries of France, Germany, Italy, Norway, Poland, Portugal, Spain, Sweden and Switzerland, and in Inventaire
+- Barcode camera with a close button, also closed by Android's back
+- Touch to focus when scanning a barcode
+- Linux version (AppImage and .deb)
+- Dropped connections tried again
+
 ## 0.1.1
 
 - Notice when a new version is out, with its download

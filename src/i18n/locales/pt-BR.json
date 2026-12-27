@@ -213,6 +213,16 @@
     "text": "Procurar um livro envia a estes sites o ISBN ou as palavras digitadas, e nada mais sobre a sua coleção.",
     "openLibrary": "Livros e capas do mundo todo",
     "brasilApi": "Livros com ISBN brasileiro",
+    "inventaire": "Livros do mundo todo",
+    "germany": "Livros da Alemanha",
+    "france": "Livros da França",
+    "italy": "Livros da Itália",
+    "norway": "Livros da Noruega",
+    "poland": "Livros da Polônia",
+    "portugal": "Livros de Portugal",
+    "spain": "Livros da Espanha",
+    "sweden": "Livros da Suécia",
+    "switzerland": "Livros das bibliotecas da Suíça",
     "comicsOrg": "Edições de quadrinhos"
   },
   "errors": {
@@ -268,6 +278,10 @@
     "white": "Branco",
     "gray": "Cinza",
     "black": "Preto"
+  },
+  "scan": {
+    "aim": "Aponte a câmera para o código de barras. Toque para focar.",
+    "close": "Fechar a câmera"
   },
   "updates": {
     "title": "Atualizações",

@@ -78,7 +78,25 @@ pub async fn read(app: &AppHandle, jpeg: Vec<u8>) -> Result<Vec<Line>, String> {
     Ok(reply.lines)
 }
 
-/// Windows has no reader yet; the interface doesn't offer photos there.
+/// Focuses the barcode scanner's camera on a point of the page (0 to 1); whether it could.
+#[cfg(target_os = "android")]
+pub async fn focus(app: &AppHandle, x: f32, y: f32) -> Result<bool, String> {
+    use tauri::Manager;
+    #[derive(Deserialize)]
+    struct Reply {
+        focused: bool,
+    }
+    let point = serde_json::json!({ "x": x, "y": y });
+    let reply: Reply = app.state::<Reader>().0.run_mobile_plugin_async("focus", point).await.map_err(|e| e.to_string())?;
+    Ok(reply.focused)
+}
+
+#[cfg(not(target_os = "android"))]
+pub async fn focus(_app: &AppHandle, _x: f32, _y: f32) -> Result<bool, String> {
+    Ok(false)
+}
+
+/// Windows and Linux have no reader yet; the interface doesn't offer photos there.
 #[cfg(not(any(target_os = "macos", target_os = "android")))]
 pub async fn read(_app: &AppHandle, _jpeg: Vec<u8>) -> Result<Vec<Line>, String> {
     Err("noReader".into())

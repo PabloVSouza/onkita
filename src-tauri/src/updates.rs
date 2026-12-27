@@ -57,6 +57,8 @@ fn installer(os: &str, arch: &str, version: &Version) -> Option<String> {
     let suffix = match (os, arch) {
         ("macos", _) => "mac-universal.dmg",
         ("windows", _) => "windows-x64-setup.exe", // Windows on ARM runs it too
+        ("linux", "x86_64") => "linux-x64.deb",
+        ("appimage", "x86_64") => "linux-x64.AppImage",
         ("android", "aarch64") => "android-arm64.apk",
         _ => return None,
     };
@@ -64,7 +66,9 @@ fn installer(os: &str, arch: &str, version: &Version) -> Option<String> {
 }
 
 fn this_installer(version: &Version) -> Option<String> {
-    installer(std::env::consts::OS, std::env::consts::ARCH, version)
+    // set by the AppImage itself: without it, the app came from the package
+    let os = if cfg!(target_os = "linux") && std::env::var_os("APPIMAGE").is_some() { "appimage" } else { std::env::consts::OS };
+    installer(os, std::env::consts::ARCH, version)
 }
 
 /// The newest of these releases, if it is newer than what is installed. A development build is
@@ -170,7 +174,9 @@ mod tests {
             ("windows", "x86_64", Some("Onkita-0.2.0-beta.1-windows-x64-setup.exe")),
             ("android", "aarch64", Some("Onkita-0.2.0-beta.1-android-arm64.apk")),
             ("android", "arm", None),
-            ("linux", "x86_64", None),
+            ("linux", "x86_64", Some("Onkita-0.2.0-beta.1-linux-x64.deb")),
+            ("appimage", "x86_64", Some("Onkita-0.2.0-beta.1-linux-x64.AppImage")),
+            ("linux", "aarch64", None),
         ] {
             assert_eq!(installer(os, arch, &version).as_deref(), file, "{os} {arch}");
         }

@@ -213,6 +213,16 @@
     "text": "Looking up a book sends its ISBN or the words you type to these sites, and nothing else about your collection.",
     "openLibrary": "Books and covers from around the world",
     "brasilApi": "Books with a Brazilian ISBN",
+    "inventaire": "Books from around the world",
+    "germany": "Books from Germany",
+    "france": "Books from France",
+    "italy": "Books from Italy",
+    "norway": "Books from Norway",
+    "poland": "Books from Poland",
+    "portugal": "Books from Portugal",
+    "spain": "Books from Spain",
+    "sweden": "Books from Sweden",
+    "switzerland": "Books in the libraries of Switzerland",
     "comicsOrg": "Comic issues"
   },
   "errors": {
@@ -268,6 +278,10 @@
     "white": "White",
     "gray": "Gray",
     "black": "Black"
+  },
+  "scan": {
+    "aim": "Point the camera at the barcode. Touch to focus.",
+    "close": "Close the camera"
   },
   "updates": {
     "title": "Updates",

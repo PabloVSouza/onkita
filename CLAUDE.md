@@ -5,7 +5,7 @@ is a symlink to this file.
 
 ## What this is
 
-Onkita (from "onde que tá?", Portuguese for "where is it?"), an app for macOS, Windows and Android, built with Tauri 2, that keeps
+Onkita (from "onde que tá?", Portuguese for "where is it?"), an app for macOS, Windows, Linux and Android, built with Tauri 2, that keeps
 track of comics and books on their shelves: rooms, the furniture in them drawn to scale, each
 book's place, and an estimate of the weight, with warnings when a shelf holds too much.
 
@@ -65,11 +65,13 @@ repository's secrets; the update check (`updates.rs`) finds the files by the nam
   is out. Deleting furniture or a room never deletes books.
 * **Book databases:** only ones that need no key and allow this use. The Grand Comics Database is
   CC BY-SA 4.0 and must stay credited in Settings; its covers are not in that license.
+  The library catalogues are a table in `metadata/libraries.rs`: check a new one's terms first,
+  credit it in Settings, and ask gently, as some limit how often a device may connect.
 * **Layouts work from phone width up,** with touch in mind.
 * **Rust:** no `unwrap()` outside tests; new behaviour comes with a test.
 * **License: GPL-3.0-or-later.** A new dependency must be GPL-compatible.
 * **No costs:** no paid service, no key, no AI service. Photos are read on the device (Vision on
-  macOS, ML Kit on Android, nothing yet on Windows) and never sent; only words are searched.
+  macOS, ML Kit on Android, nothing yet on Windows and Linux) and never sent; only words are searched.
 * **Donations** are optional and unlock nothing. The links in `SupportSection.tsx`, the README and
   `.github/FUNDING.yml` change together.
 * **Changelog:** one short line per change, no explanations.

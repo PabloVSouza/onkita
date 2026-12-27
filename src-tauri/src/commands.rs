@@ -106,6 +106,12 @@ pub async fn read_text(app: tauri::AppHandle, data: String) -> Reply<Vec<ocr::Li
     ocr::read(&app, STANDARD.decode(data).map_err(|_| "badImage".to_string())?).await
 }
 
+/// Focuses the barcode scanner on a point of the page (Android).
+#[tauri::command]
+pub async fn focus_camera(app: tauri::AppHandle, x: f32, y: f32) -> Reply<bool> {
+    ocr::focus(&app, x, y).await
+}
+
 #[tauri::command(async)]
 pub fn export_backup(db: State<Db>) -> Reply<String> {
     serde_json::to_string(&db.store().export()?).map_err(|e| e.to_string())
