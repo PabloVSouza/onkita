@@ -8,6 +8,7 @@ mod metadata;
 mod model;
 mod ocr;
 mod store;
+mod updates;
 
 use std::sync::Mutex;
 use tauri::Manager;
@@ -49,6 +50,8 @@ pub fn run() {
             commands::read_text,
             commands::export_backup,
             commands::import_backup,
+            updates::check_update,
+            updates::open_update,
         ])
         .run(tauri::generate_context!())
         .expect("the app could not start");

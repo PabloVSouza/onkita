@@ -131,6 +131,9 @@ const COMMANDS: Record<string, (a: never) => unknown> = {
     { text: "WATCHMEN", top: 0.1, height: 0.12 },
     { text: "Alan Moore", top: 0.8, height: 0.05 },
   ],
+  // `?update`: a newer version is out
+  check_update: () => (location.search.includes("update") ? { version: "9.9.9", tag: "v9.9.9", notes: "- Something new\n- Something fixed", installer: true } : null),
+  open_update: () => undefined,
   export_backup: () => JSON.stringify({ app: "onkita", format: 1, ...state, covers: [] }),
   import_backup: ({ json }: { json: string }) => {
     const { rooms, furniture: pieces, items } = JSON.parse(json);

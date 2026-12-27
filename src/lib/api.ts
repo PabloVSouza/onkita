@@ -1,5 +1,5 @@
 import { inTauri } from "@/lib/platform";
-import type { AppState, BookHit, BookInfo, Furniture, Item, Room, TextLine } from "@/lib/types";
+import type { AppState, BookHit, BookInfo, Furniture, Item, Room, TextLine, Update } from "@/lib/types";
 
 /** In the app: the Rust commands (src-tauri/src/commands.rs). In a plain browser (npm run dev):
  *  the mock, so the pages can be worked on without the app. */
@@ -31,4 +31,8 @@ export const api = {
   readText: (data: string) => call<TextLine[]>("read_text", { data }),
   exportBackup: () => call<string>("export_backup"),
   importBackup: (json: string) => call<void>("import_backup", { json }),
+  /** A newer release, or null. `betas` null: as the installed version. */
+  checkUpdate: (betas: boolean | null) => call<Update | null>("check_update", { betas }),
+  /** Has the browser download this system's installer, or open the release's page. */
+  openUpdate: (tag: string, page: boolean) => call<void>("open_update", { tag, page }),
 };

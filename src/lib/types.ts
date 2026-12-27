@@ -99,3 +99,12 @@ export interface TextLine {
   top: number;
   height: number;
 }
+
+/** A release newer than the installed version (src-tauri/src/updates.rs). */
+export interface Update {
+  version: string;
+  tag: string;
+  notes: string;
+  /** it has an installer for this system */
+  installer: boolean;
+}

@@ -269,6 +269,18 @@
     "gray": "Gris",
     "black": "Negro"
   },
+  "updates": {
+    "title": "Actualizaciones",
+    "available": "Salió la versión {{version}}",
+    "download": "Descargar",
+    "dismiss": "Ahora no",
+    "checking": "Buscando…",
+    "current": "Tienes la última versión, {{version}}.",
+    "failed": "No se pudo consultar GitHub. Tienes la versión {{version}}.",
+    "check": "Buscar ahora",
+    "page": "Ver en GitHub",
+    "betas": "Recibir también versiones beta"
+  },
   "support": {
     "title": "Apoyar el proyecto",
     "text": "Onkita es gratis y lo seguirá siendo. Las donaciones son opcionales y no desbloquean nada."

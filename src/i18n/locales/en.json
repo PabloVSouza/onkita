@@ -269,6 +269,18 @@
     "gray": "Gray",
     "black": "Black"
   },
+  "updates": {
+    "title": "Updates",
+    "available": "Version {{version}} is out",
+    "download": "Download",
+    "dismiss": "Not now",
+    "checking": "Checking…",
+    "current": "You have the latest version, {{version}}.",
+    "failed": "GitHub couldn't be reached to check. You have version {{version}}.",
+    "check": "Check now",
+    "page": "See it on GitHub",
+    "betas": "Get beta versions too"
+  },
   "support": {
     "title": "Support the project",
     "text": "Onkita is free and stays free. Donations are optional and unlock nothing."

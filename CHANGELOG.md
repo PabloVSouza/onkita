@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1
+
+- Notice when a new version is out, with its download
+- Update check and beta versions in Settings
+
 ## 0.1.0
 
 - Rooms with shelves, cabinets and closets drawn to scale

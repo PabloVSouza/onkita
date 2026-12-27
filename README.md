@@ -9,6 +9,7 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/PabloVSouza/onkita/releases"><img src="https://img.shields.io/github/v/release/PabloVSouza/onkita?include_prereleases&label=release" alt="Latest release"></a>
   <a href="https://github.com/PabloVSouza/onkita/actions/workflows/ci.yml"><img src="https://github.com/PabloVSouza/onkita/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <img src="https://img.shields.io/badge/platforms-macOS%20%7C%20Windows%20%7C%20Android-2f7f79" alt="Platforms: macOS, Windows and Android">
   <a href="https://tauri.app"><img src="https://img.shields.io/badge/Tauri-2-24C8DB?logo=tauri&logoColor=white" alt="Made with Tauri 2"></a>
@@ -66,6 +67,7 @@ it should.
 - **Finding books:** search, or filter by cover color, author, series, publisher, format
   or place, and see them lit on their shelves.
 - **Your data stays on your device,** with no account. A backup file takes it to another one.
+- **Update notices:** the app tells you when a new version is out, and downloads it from there.
 - **English, Spanish and Brazilian Portuguese.**
 
 Weights are estimates: one book is typically off by about 20%, a full shelf usually by
@@ -130,6 +132,9 @@ Book data comes from [Open Library](https://openlibrary.org),
 [Grand Comics Database](https://www.comics.org), whose data is under
 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). They receive what
 you search for.
+
+To tell you about new versions, the app asks GitHub for the latest release when it starts and
+every six hours while open. Nothing about your collection is sent.
 
 Photos are read on your device and never sent; only the words or ISBN found in them are
 searched. On Android, Google's text reader (ML Kit) may send Google usage statistics.

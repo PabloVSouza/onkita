@@ -125,7 +125,7 @@ impl Store {
                 })
             },
         )?;
-        Ok(AppState { version: env!("CARGO_PKG_VERSION").into(), rooms, furniture, items })
+        Ok(AppState { version: crate::updates::installed().into(), rooms, furniture, items })
     }
 
     pub fn save_room(&mut self, room: Room) -> Result<String> {

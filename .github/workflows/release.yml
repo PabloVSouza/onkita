@@ -1,6 +1,6 @@
 # Releases: push a tag v<version> (stable) or v<version>-beta.<n> (a prerelease) to build the app
 # for macOS, Windows and Android into a draft GitHub release, published once every platform is
-# uploaded.
+# uploaded. The app's update check (src-tauri/src/updates.rs) reads these releases and file names.
 # Steps to release: tools/version.sh set X.Y.Z, add the CHANGELOG.md section, commit, tag, push.
 name: Release
 
@@ -10,6 +10,10 @@ on:
 
 permissions:
   contents: write
+
+env:
+  # the version the update check compares (updates.rs): names a beta where the files can't
+  ONKITA_RELEASE_TAG: ${{ github.ref_name }}
 
 jobs:
   draft:
